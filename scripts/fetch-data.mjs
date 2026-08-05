@@ -10,7 +10,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fetchYahoo, fetchBrapi, fetchBcbMonthly, sleep } from './lib/sources.mjs';
+import { fetchYahoo, fetchBrapi, fetchBcbMonthly, fetchIpcaIbge, sleep } from './lib/sources.mjs';
 import { toDailySeries, toMonthly, lastDays, summarize, roundSeries } from './lib/indicators.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -104,11 +104,20 @@ async function main() {
     }
     try {
       bench.cdi = { monthlyPct: await fetchBcbMonthly(4391) };   // CDI acumulado no mês (%)
+    } catch (e) {
+      console.warn(`⚠ CDI/BCB: ${e.message}`);
+      if (prevBench?.cdi) bench.cdi = prevBench.cdi;
+    }
+    try {
       bench.ipca = { monthlyPct: await fetchBcbMonthly(433) };   // IPCA variação mensal (%)
     } catch (e) {
-      console.warn(`⚠ BCB: ${e.message}`);
-      if (prevBench?.cdi) bench.cdi = prevBench.cdi;
-      if (prevBench?.ipca) bench.ipca = prevBench.ipca;
+      console.warn(`⚠ IPCA/BCB: ${e.message} — tentando IBGE`);
+      try {
+        bench.ipca = { monthlyPct: await fetchIpcaIbge() };
+      } catch (e2) {
+        console.warn(`⚠ IPCA/IBGE: ${e2.message}`);
+        if (prevBench?.ipca) bench.ipca = prevBench.ipca;
+      }
     }
     if (bench.ibov || bench.cdi) await writeJson(path.join(DATA, 'benchmarks.json'), bench);
   } catch (e) {

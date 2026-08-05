@@ -56,9 +56,33 @@ export async function fetchBrapi(ticker, token) {
   };
 }
 
+/* O WAF do api.bcb.gov.br às vezes devolve uma página XHTML em vez de JSON
+   (observado a partir de runners fora do Brasil). Tentamos variações de headers;
+   se nada funcionar, quem chama decide o fallback. */
+async function fetchJsonVariants(url) {
+  const variants = [
+    {},
+    { Accept: 'application/json' },
+    { 'User-Agent': UA, Accept: 'application/json' },
+  ];
+  let lastErr;
+  for (const headers of variants) {
+    try {
+      const res = await fetch(url, { headers });
+      const body = await res.text();
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return JSON.parse(body);
+    } catch (e) {
+      lastErr = e;
+      await sleep(800);
+    }
+  }
+  throw lastErr;
+}
+
 /** Série mensal do SGS/BCB → [["YYYY-MM", valorPct], ...].
     Códigos úteis: 4391 = CDI acumulado no mês (%), 433 = IPCA variação mensal (%).
-    A API limita cada consulta a ~10 anos, então buscamos em janelas e concatenamos. */
+    A API limita consultas longas, então buscamos em janelas e concatenamos. */
 export async function fetchBcbMonthly(codigo, anoInicial = 2004) {
   const anoFinal = new Date().getUTCFullYear();
   const out = new Map();
@@ -68,9 +92,9 @@ export async function fetchBcbMonthly(codigo, anoInicial = 2004) {
       `&dataInicial=01/01/${a}&dataFinal=31/12/${fim}`;
     let rows;
     try {
-      rows = await fetchJson(url);
+      rows = await fetchJsonVariants(url);
     } catch (e) {
-      throw new Error(`SGS ${codigo} (${a}–${fim}): ${e.message}`);
+      throw new Error(`SGS ${codigo} (${a}–${fim}): ${e.message.slice(0, 140)}`);
     }
     if (!Array.isArray(rows)) throw new Error(`SGS ${codigo} (${a}–${fim}): resposta não é lista`);
     for (const r of rows) {
@@ -82,6 +106,26 @@ export async function fetchBcbMonthly(codigo, anoInicial = 2004) {
   }
   if (!out.size) throw new Error(`SGS ${codigo}: nenhum dado`);
   return [...out.entries()].sort((x, y) => (x[0] < y[0] ? -1 : 1));
+}
+
+/** IPCA mensal pela API de agregados do IBGE (aberta, sem geo-bloqueio conhecido).
+    Agregado 1737, variável 63 = IPCA variação mensal (%). */
+export async function fetchIpcaIbge(anoInicial = 2004) {
+  const fim = `${new Date().getUTCFullYear()}12`;
+  const url = `https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/${anoInicial}01-${fim}` +
+    '/variaveis/63?localidades=N1[all]';
+  const data = await fetchJson(url);
+  const serie = data?.[0]?.resultados?.[0]?.series?.[0]?.serie;
+  if (!serie) throw new Error('IBGE 1737/63: resposta inesperada');
+  const out = [];
+  for (const [period, val] of Object.entries(serie)) {
+    const v = Number(String(val).replace(',', '.'));
+    if (/^\d{6}$/.test(period) && Number.isFinite(v)) {
+      out.push([`${period.slice(0, 4)}-${period.slice(4)}`, v]);
+    }
+  }
+  if (!out.length) throw new Error('IBGE 1737/63: série vazia');
+  return out.sort((a, b) => (a[0] < b[0] ? -1 : 1));
 }
 
 export { sleep };
