@@ -27,7 +27,7 @@ async function readJsonIfExists(file) {
 
 async function fetchTicker(ticker) {
   try {
-    return { raw: await fetchYahoo(`${ticker}.SA`), source: 'yahoo' };
+    return { raw: await fetchYahoo(`${ticker}.SA`, 'max'), source: 'yahoo' };
   } catch (e) {
     if (!BRAPI_TOKEN) throw e;
     return { raw: await fetchBrapi(ticker, BRAPI_TOKEN), source: 'brapi' };

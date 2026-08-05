@@ -29,9 +29,11 @@ Portal educativo e informativo sobre ETFs listados na B3, feito para rodar 100% 
 O workflow **`Atualizar dados`** (`.github/workflows/update-data.yml`) roda de segunda a
 sexta às 19h (horário de Brasília, após o fechamento da B3):
 
-1. `scripts/fetch-data.mjs` busca o histórico de cada ETF (Yahoo Finance, preços
-   ajustados por proventos; fallback opcional [brapi.dev](https://brapi.dev) via secret
-   `BRAPI_TOKEN`) e CDI/IPCA no SGS do Banco Central.
+1. `scripts/fetch-data.mjs` busca o histórico completo de cada ETF (Yahoo Finance,
+   preços ajustados por proventos; fallback opcional [brapi.dev](https://brapi.dev) via
+   secret `BRAPI_TOKEN`). CDI e IPCA vêm do SGS/Banco Central com fallbacks
+   automáticos (ipeadata, IBGE, FRED) — o SGS bloqueia IPs de fora do Brasil, caso
+   dos runners do GitHub; o arquivo `data/benchmarks.json` registra a fonte usada.
 2. Calcula série mensal, retornos (1m/3m/6m/12m/ano/3a/5a), volatilidade 12m,
    drawdown máximo e CAGR, e grava `data/summary.json`, `data/quotes/*.json` e
    `data/benchmarks.json`.
