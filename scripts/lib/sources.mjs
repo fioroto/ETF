@@ -108,6 +108,19 @@ export async function fetchBcbMonthly(codigo, anoInicial = 2004) {
   return [...out.entries()].sort((x, y) => (x[0] < y[0] ? -1 : 1));
 }
 
+/** CDI mensal pelo espelho público do SGS no Nasdaq Data Link (dataset BCB/4391).
+    Acessível de IPs estrangeiros; chamadas anônimas têm limite diário. */
+export async function fetchCdiNasdaq(anoInicial = 2004) {
+  const url = `https://data.nasdaq.com/api/v3/datasets/BCB/4391.json?start_date=${anoInicial}-01-01`;
+  const data = await fetchJson(url);
+  const rows = data?.dataset?.data;
+  if (!Array.isArray(rows) || !rows.length) throw new Error('Nasdaq BCB/4391: resposta vazia');
+  return rows
+    .map(([date, v]) => [date.slice(0, 7), Number(v)])
+    .filter(([, v]) => Number.isFinite(v))
+    .sort((a, b) => (a[0] < b[0] ? -1 : 1));
+}
+
 /** IPCA mensal pela API de agregados do IBGE (aberta, sem geo-bloqueio conhecido).
     Agregado 1737, variável 63 = IPCA variação mensal (%). */
 export async function fetchIpcaIbge(anoInicial = 2004) {
