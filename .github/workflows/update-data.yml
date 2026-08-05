@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: '0 22 * * 1-5'   # 19:00 BRT, após o fechamento da B3, em dias úteis
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/bootstrap-data'   # tocar este arquivo força uma atualização de dados
 
 permissions:
   contents: write
