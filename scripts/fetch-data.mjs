@@ -10,7 +10,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fetchYahoo, fetchBrapi, fetchBcbMonthly, fetchCdiNasdaq, fetchIpcaIbge, sleep } from './lib/sources.mjs';
+import { fetchYahoo, fetchBrapi, fetchBcbMonthly, fetchCdiFallback, fetchIpcaIbge, sleep } from './lib/sources.mjs';
 import { toDailySeries, toMonthly, lastDays, summarize, roundSeries } from './lib/indicators.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -103,13 +103,15 @@ async function main() {
       if (prevBench?.ibov) bench.ibov = prevBench.ibov;
     }
     try {
-      bench.cdi = { monthlyPct: await fetchBcbMonthly(4391) };   // CDI acumulado no mês (%)
+      bench.cdi = { monthlyPct: await fetchBcbMonthly(4391), fonte: 'bcb:sgs4391' };
     } catch (e) {
-      console.warn(`⚠ CDI/BCB: ${e.message} — tentando Nasdaq Data Link`);
+      console.warn(`⚠ CDI/BCB: ${e.message} — tentando fontes alternativas`);
       try {
-        bench.cdi = { monthlyPct: await fetchCdiNasdaq() };
+        const alt = await fetchCdiFallback(2004, BRAPI_TOKEN);
+        bench.cdi = { monthlyPct: alt.rows, fonte: alt.fonte };
+        console.log(`✓ CDI via ${alt.fonte} (${alt.rows.length} meses)`);
       } catch (e2) {
-        console.warn(`⚠ CDI/Nasdaq: ${e2.message}`);
+        console.warn(`⚠ CDI: ${e2.message}`);
         if (prevBench?.cdi) bench.cdi = prevBench.cdi;
       }
     }

@@ -108,17 +108,81 @@ export async function fetchBcbMonthly(codigo, anoInicial = 2004) {
   return [...out.entries()].sort((x, y) => (x[0] < y[0] ? -1 : 1));
 }
 
-/** CDI mensal pelo espelho público do SGS no Nasdaq Data Link (dataset BCB/4391).
-    Acessível de IPs estrangeiros; chamadas anônimas têm limite diário. */
-export async function fetchCdiNasdaq(anoInicial = 2004) {
-  const url = `https://data.nasdaq.com/api/v3/datasets/BCB/4391.json?start_date=${anoInicial}-01-01`;
-  const data = await fetchJson(url);
-  const rows = data?.dataset?.data;
-  if (!Array.isArray(rows) || !rows.length) throw new Error('Nasdaq BCB/4391: resposta vazia');
-  return rows
-    .map(([date, v]) => [date.slice(0, 7), Number(v)])
-    .filter(([, v]) => Number.isFinite(v))
-    .sort((a, b) => (a[0] < b[0] ? -1 : 1));
+async function fetchText(url) {
+  const res = await fetch(url, { headers: { 'User-Agent': UA } });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.text();
+}
+
+const dedupSortMonthly = (rows) => [...new Map(rows).entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+
+/** Sanidade de uma série mensal de juros (% ao mês): tamanho e atualidade. */
+function serieRecente(rows, minLen = 120) {
+  if (rows.length < minLen) return false;
+  const last = rows[rows.length - 1][0];
+  const cutoff = new Date();
+  cutoff.setUTCMonth(cutoff.getUTCMonth() - 6);
+  return last >= cutoff.toISOString().slice(0, 7);
+}
+
+/** CDI mensal por fontes alternativas quando o SGS/BCB está inacessível.
+    Retorna { rows: [["YYYY-MM", pct]], fonte }. Ordem:
+    1. ipeadata (OData aberto; BM12_TJOVER12 = Selic acumulada no mês — proxy do CDI, difere <0,1pp/ano)
+    2. FRED (CSV público; IRSTCB01BRM156N = taxa imediata BR, % a.a. → convertida ao mês)
+    3. brapi prime-rate (exige BRAPI_TOKEN) */
+export async function fetchCdiFallback(anoInicial = 2004, brapiToken = '') {
+  const falhas = [];
+
+  for (const cod of ['BM12_TJOVER12', 'GM366_TJOVER366']) {
+    try {
+      const data = await fetchJson(`http://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='${cod}')`);
+      const rows = dedupSortMonthly(
+        (data?.value || [])
+          .map((r) => [String(r.VALDATA).slice(0, 7), Number(r.VALVALOR)])
+          .filter(([ym, v]) => ym >= `${anoInicial}-01` && Number.isFinite(v) && v > -1 && v < 6)
+      );
+      if (serieRecente(rows)) return { rows, fonte: `ipeadata:${cod}` };
+      falhas.push(`ipeadata:${cod}: ${rows.length} linhas/desatualizada`);
+    } catch (e) {
+      falhas.push(`ipeadata:${cod}: ${e.message.slice(0, 80)}`);
+    }
+  }
+
+  try {
+    const csv = await fetchText('https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCB01BRM156N');
+    const rows = dedupSortMonthly(
+      csv.trim().split('\n').slice(1)
+        .map((l) => l.split(','))
+        .map(([d, v]) => [String(d).slice(0, 7), Number(v)])
+        .filter(([ym, v]) => ym >= `${anoInicial}-01` && Number.isFinite(v) && v > 0 && v < 60)
+        .map(([ym, aa]) => [ym, Number(((Math.pow(1 + aa / 100, 1 / 12) - 1) * 100).toFixed(4))])
+    );
+    if (serieRecente(rows)) return { rows, fonte: 'fred:IRSTCB01BRM156N' };
+    falhas.push(`fred: ${rows.length} linhas/desatualizada`);
+  } catch (e) {
+    falhas.push(`fred: ${e.message.slice(0, 80)}`);
+  }
+
+  if (brapiToken) {
+    try {
+      const data = await fetchJson(
+        `https://brapi.dev/api/v2/prime-rate?country=brazil&historical=true&start=${anoInicial}-01-01&sortBy=date&sortOrder=asc&token=${brapiToken}`
+      );
+      const porMes = new Map();
+      for (const r of data?.['prime-rate'] || []) {
+        const ym = String(r.date).slice(0, 7).replace('/', '-');
+        const aa = Number(r.value);
+        if (Number.isFinite(aa)) porMes.set(ym, Number(((Math.pow(1 + aa / 100, 1 / 12) - 1) * 100).toFixed(4)));
+      }
+      const rows = dedupSortMonthly([...porMes.entries()]);
+      if (serieRecente(rows, 24)) return { rows, fonte: 'brapi:prime-rate' };
+      falhas.push(`brapi: ${rows.length} linhas/desatualizada`);
+    } catch (e) {
+      falhas.push(`brapi: ${e.message.slice(0, 80)}`);
+    }
+  }
+
+  throw new Error(`nenhuma fonte de CDI funcionou — ${falhas.join(' | ')}`);
 }
 
 /** IPCA mensal pela API de agregados do IBGE (aberta, sem geo-bloqueio conhecido).

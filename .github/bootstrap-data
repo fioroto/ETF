@@ -1,2 +1,2 @@
 Tocar (alterar) este arquivo em um push dispara o workflow "Atualizar dados".
-Bootstrap: 2026-08-05 #4 (CDI via Nasdaq Data Link)
+Bootstrap: 2026-08-05 #5 (cadeia de fallbacks do CDI: ipeadata, FRED, brapi)
