@@ -12,7 +12,12 @@ async function fetchJson(url, { tries = 3, backoff = 1500 } = {}) {
       const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
       if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status}`);
       if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { fatal: true });
-      return await res.json();
+      const body = await res.text();
+      try {
+        return JSON.parse(body);
+      } catch {
+        throw new Error(`resposta não-JSON: ${body.slice(0, 120).replace(/\s+/g, ' ')}`);
+      }
     } catch (e) {
       lastErr = e;
       if (e.fatal) break;
@@ -52,17 +57,31 @@ export async function fetchBrapi(ticker, token) {
 }
 
 /** Série mensal do SGS/BCB → [["YYYY-MM", valorPct], ...].
-    Códigos úteis: 4391 = CDI acumulado no mês (%), 433 = IPCA variação mensal (%). */
-export async function fetchBcbMonthly(codigo, dataInicial = '01/01/2004') {
-  const url = `https://api.bcb.gov.br/dados/serie/bcdata.sgs.${codigo}/dados?formato=json&dataInicial=${dataInicial}`;
-  const rows = await fetchJson(url);
-  if (!Array.isArray(rows) || !rows.length) throw new Error(`SGS ${codigo}: resposta vazia`);
-  return rows
-    .map((r) => {
+    Códigos úteis: 4391 = CDI acumulado no mês (%), 433 = IPCA variação mensal (%).
+    A API limita cada consulta a ~10 anos, então buscamos em janelas e concatenamos. */
+export async function fetchBcbMonthly(codigo, anoInicial = 2004) {
+  const anoFinal = new Date().getUTCFullYear();
+  const out = new Map();
+  for (let a = anoInicial; a <= anoFinal; a += 9) {
+    const fim = Math.min(a + 8, anoFinal);
+    const url = `https://api.bcb.gov.br/dados/serie/bcdata.sgs.${codigo}/dados?formato=json` +
+      `&dataInicial=01/01/${a}&dataFinal=31/12/${fim}`;
+    let rows;
+    try {
+      rows = await fetchJson(url);
+    } catch (e) {
+      throw new Error(`SGS ${codigo} (${a}–${fim}): ${e.message}`);
+    }
+    if (!Array.isArray(rows)) throw new Error(`SGS ${codigo} (${a}–${fim}): resposta não é lista`);
+    for (const r of rows) {
       const [, mm, yyyy] = r.data.split('/'); // "01/08/2016"
-      return [`${yyyy}-${mm}`, Number(String(r.valor).replace(',', '.'))];
-    })
-    .filter(([, v]) => Number.isFinite(v));
+      const v = Number(String(r.valor).replace(',', '.'));
+      if (Number.isFinite(v)) out.set(`${yyyy}-${mm}`, v);
+    }
+    await sleep(300);
+  }
+  if (!out.size) throw new Error(`SGS ${codigo}: nenhum dado`);
+  return [...out.entries()].sort((x, y) => (x[0] < y[0] ? -1 : 1));
 }
 
 export { sleep };
