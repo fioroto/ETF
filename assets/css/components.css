@@ -63,7 +63,7 @@ table.data {
   width: 100%; border-collapse: collapse; font-size: 0.92rem;
   min-width: 640px;
 }
-table.data th, table.data td { padding: 10px 12px; text-align: right; white-space: nowrap; }
+table.data th, table.data td { padding: 10px 9px; text-align: right; white-space: nowrap; }
 table.data th:first-child, table.data td:first-child { text-align: left; }
 table.data thead th {
   font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase;
@@ -160,10 +160,11 @@ details.deeper[open] { padding-bottom: 12px; }
   background: linear-gradient(180deg, var(--surface-2), var(--surface-1));
   border-radius: 18px 18px 0 0; border: 1px solid var(--hairline); border-bottom: 0;
   box-shadow: var(--shadow);
-  transform: translateY(105%); transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translateY(105%); visibility: hidden;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.28s;
   padding: 10px 20px 28px;
 }
-.sheet.open { transform: translateY(0); }
+.sheet.open { transform: translateY(0); visibility: visible; transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (min-width: 780px) {
   .sheet { left: 50%; right: auto; width: 620px; transform: translate(-50%, 105%); }
   .sheet.open { transform: translate(-50%, 0); }

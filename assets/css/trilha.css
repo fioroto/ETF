@@ -1,0 +1,103 @@
+/* ============================================================
+   Atlas ETF — trilha.css (constellation map)
+   ============================================================ */
+
+.trilha-topbar {
+  position: sticky; top: 60px; z-index: 40;
+  background: rgba(7, 11, 20, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hairline);
+  padding: 10px 0;
+}
+.trilha-topbar .container { display: grid; gap: 8px; }
+.trilha-status { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; }
+.trilha-status .patente { font-family: var(--font-display); font-style: italic; color: var(--gold); white-space: nowrap; }
+.trilha-status .progress-bar { flex: 1; }
+.trilha-status .pct { font-family: var(--font-mono); color: var(--ink-3); }
+.era-nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.era-nav::-webkit-scrollbar { display: none; }
+.era-nav button {
+  background: none; border: 1px solid transparent; border-radius: 999px;
+  color: var(--ink-3); font-size: 0.8rem; padding: 4px 10px; cursor: pointer; white-space: nowrap;
+}
+.era-nav button:hover { color: var(--ink-1); border-color: var(--hairline); }
+
+.mapa-wrap { max-width: 520px; margin: 0 auto; padding: 8px 6px 40px; }
+#mapa-svg { width: 100%; height: auto; display: block; }
+#mapa-svg .no:focus { outline: none; }
+#mapa-svg .no:focus > circle:nth-of-type(2) { stroke-width: 3; }
+#mapa-svg text { font-family: var(--font-body); user-select: none; }
+
+@keyframes orbitPulse {
+  0%, 100% { stroke-opacity: 0.35; }
+  50% { stroke-opacity: 0.9; }
+}
+#mapa-svg .orbit-pulse { animation: orbitPulse 2.2s ease-in-out infinite; }
+
+@keyframes dashFlow { to { stroke-dashoffset: -18; } }
+#mapa-svg .edge-lit { animation: dashFlow 1.6s linear infinite; }
+
+/* ---------- Sheet: blocos do nó ---------- */
+.sheet h4 { font-family: var(--font-body); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.sheet-bloco { margin: 14px 0; }
+.sheet-bloco p { color: var(--ink-2); font-size: 0.95rem; }
+.sheet-destrava p { font-style: italic; color: var(--ink-1); }
+.sheet-visual {
+  border: 1px dashed rgba(232, 184, 75, 0.4); border-radius: var(--radius-sm);
+  padding: 12px 14px; margin: 14px 0; font-size: 0.92rem; color: var(--ink-1);
+}
+.sheet-visual .label { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.sheet-feito { color: var(--gold); font-family: var(--font-display); font-style: italic; font-size: 1.05rem; margin: 18px 0 8px; }
+
+.sheet-interativo {
+  background: var(--surface-1); border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm); padding: 14px; margin: 14px 0;
+}
+.iv-label { display: block; font-size: 0.88rem; color: var(--ink-2); margin-bottom: 10px; }
+.iv-label input[type="range"] { width: 100%; margin-top: 6px; accent-color: var(--gold); }
+.iv-bars { display: grid; gap: 8px; }
+.iv-bar-row { display: grid; grid-template-columns: 130px 1fr 76px; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--ink-2); }
+.iv-bar { height: 14px; border-radius: 4px; background: var(--surface-2); overflow: hidden; position: relative; }
+.iv-bar-center::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,0.25); }
+.iv-fill { height: 100%; border-radius: 3px; transition: width 0.2s, margin-left 0.2s; }
+.iv-note { font-size: 0.8rem; color: var(--ink-3); margin-top: 10px; }
+.iv-toggle-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+
+.sheet-verificacao {
+  border: 1px solid rgba(232, 184, 75, 0.4); border-radius: var(--radius);
+  background: var(--gold-soft); padding: 16px; margin: 18px 0 8px;
+}
+.verif-pergunta { color: var(--ink-1); font-weight: 600; font-size: 0.95rem; margin: 6px 0 12px; }
+.verif-opcoes { display: grid; gap: 8px; }
+.verif-op {
+  text-align: left; background: var(--surface-1); border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm); padding: 10px 12px; color: var(--ink-2);
+  font-size: 0.9rem; cursor: pointer;
+}
+.verif-op:hover:not(:disabled) { border-color: var(--gold); color: var(--ink-1); }
+.verif-op.certa { border-color: var(--pos); color: var(--ink-1); background: rgba(12, 163, 12, 0.12); }
+.verif-op.errada { border-color: var(--neg); opacity: 0.6; }
+.verif-feedback { font-size: 0.88rem; margin-top: 10px; color: var(--ink-2); min-height: 1.2em; }
+
+.sheet-links { margin: 16px 0 4px; display: grid; gap: 6px; }
+.sheet-links .label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+.sheet-links .chip { justify-self: start; }
+.eco { font-size: 0.88rem; color: var(--ink-3); }
+.eco-aceso { color: var(--gold); }
+.eco-aceso em { color: var(--ink-1); }
+
+/* ---------- Overlays intro/conclusão ---------- */
+.trilha-overlay {
+  position: fixed; inset: 0; z-index: 96;
+  background: rgba(4, 6, 12, 0.86); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.trilha-overlay[hidden] { display: none; }
+.trilha-overlay .box {
+  max-width: 560px; background: linear-gradient(180deg, var(--surface-2), var(--surface-1));
+  border: 1px solid rgba(232, 184, 75, 0.35); border-radius: 16px; padding: 28px;
+  box-shadow: var(--shadow); text-align: center;
+}
+.trilha-overlay h2 { color: var(--gold); font-style: italic; margin-bottom: 12px; }
+.trilha-overlay p { font-size: 0.98rem; text-align: left; }
+.trilha-overlay .btn { margin-top: 20px; }

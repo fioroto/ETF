@@ -1,0 +1,828 @@
+{
+  "intro": {
+    "titulo": "A trilha do Atlas",
+    "tese": "Todo conceito deste mapa nasceu de uma dor criada pelo conceito anterior. Se você sentir a dor antes de conhecer a solução, vai quase deduzir cada estrela sozinho — e nunca mais vai precisar decorar nada sobre ETFs."
+  },
+  "conclusao": "Você começou com uma pergunta ingênua — 'qual ação comprar?' — e descobriu que ela estava errada. Espalhar o risco pedia escala; a escala criou os fundos; os fundos caros apontaram para o índice; replicar o índice quase de graça criou o ETF. Aí você entrou em cena: aprendeu a comprar, a enxergar os custos visíveis e invisíveis, e conheceu os motores — Brasil, mundo, juros, ouro, cripto. Com os motores na mão, a pergunta certa apareceu: quanto em cada um? Alocação, correlação e rebalanceamento viraram sua rotina — e os ciclos de mercado, que assustavam, viraram o mecanismo que faz a disciplina render. O céu não mudou. Você é que aprendeu a ler as constelações.",
+  "patentes": [
+    {
+      "pct": 0,
+      "titulo": "Observador do céu"
+    },
+    {
+      "pct": 25,
+      "titulo": "Aprendiz de cartógrafo"
+    },
+    {
+      "pct": 50,
+      "titulo": "Navegador"
+    },
+    {
+      "pct": 75,
+      "titulo": "Cartógrafo"
+    },
+    {
+      "pct": 95,
+      "titulo": "Guardião do Atlas"
+    }
+  ],
+  "eras": [
+    {
+      "id": "era-1",
+      "titulo": "A pergunta errada",
+      "pergunta": "Por que não escolher uma boa ação e pronto?"
+    },
+    {
+      "id": "era-2",
+      "titulo": "O veículo",
+      "pergunta": "E se comprar o mercado custasse um clique?"
+    },
+    {
+      "id": "era-3",
+      "titulo": "Você entra em cena",
+      "pergunta": "O que muda quando é o SEU dinheiro?"
+    },
+    {
+      "id": "era-4",
+      "titulo": "Os motores",
+      "pergunta": "Comprar o quê, afinal?"
+    },
+    {
+      "id": "era-5",
+      "titulo": "A carteira",
+      "pergunta": "Quanto em cada motor?"
+    },
+    {
+      "id": "era-6",
+      "titulo": "Os ciclos",
+      "pergunta": "O que fazer quando tudo cair?"
+    }
+  ],
+  "nos": [
+    {
+      "id": "concentracao",
+      "era": "era-1",
+      "titulo": "Risco de concentração",
+      "glifo": "🎯",
+      "magnitude": 1,
+      "pais": [],
+      "pos": {
+        "x": 230,
+        "y": 90
+      },
+      "problema": "Um investidor coloca as economias de dez anos na ação de uma grande empresa — sólida, admirada, 'impossível de quebrar'. Vem um escândalo contábil, uma canetada regulatória ou só um concorrente melhor, e o papel cai 60%. O patrimônio dele agora depende de UMA história dar certo — e ninguém, nem os profissionais, acerta histórias individuais com consistência.",
+      "mecanismo": "Essa é a dor fundadora de tudo o que vem pela frente: o risco de concentração. Todo ativo carrega dois riscos misturados — o do mercado inteiro (economia, juros, crises) e o específico daquela empresa (fraude, gestão, azar). O primeiro é o preço de investir; o segundo é um risco pelo qual ninguém te paga a mais por correr.",
+      "destrava": "Se o risco específico não paga prêmio… existe um jeito de se livrar dele sem sair do mercado?",
+      "visual": "Todos os ovos na mesma cesta — e a cesta tem uma alça só.",
+      "verificacao": {
+        "pergunta": "Dois amigos investem R$ 10 mil cada. Ana compra 1 ação de empresa excelente; Bia compra 100 empresas medianas. Vem uma fraude contábil em UMA empresa qualquer. Quem pode perder quase tudo?",
+        "opcoes": [
+          "Bia — empresas medianas quebram mais",
+          "Ana — uma única história errada leva tudo",
+          "As duas igualmente: fraude afeta o mercado todo"
+        ],
+        "correta": 1,
+        "explicacao": "A fraude é risco específico: devasta quem depende daquela única empresa e mal arranha quem tem 1% nela."
+      },
+      "rotulo": "CONCENTRAÇÃO"
+    },
+    {
+      "id": "diversificacao",
+      "era": "era-1",
+      "titulo": "Diversificação",
+      "glifo": "🌾",
+      "magnitude": 1,
+      "pais": [
+        "concentracao"
+      ],
+      "pos": {
+        "x": 230,
+        "y": 240
+      },
+      "problema": "Você entendeu que depender de uma história é fatal. A saída óbvia é ter várias — mas quantas? E será que ter 3 bancos diferentes resolve, se os três sofrem juntos quando o crédito trava?",
+      "mecanismo": "Diversificar é combinar ativos cujos azares são independentes: o escândalo da mineradora não contamina a farmacêutica. Com dezenas de empresas de setores diferentes, os azares individuais tendem a se cancelar — e sobra só o risco do mercado, aquele que efetivamente remunera. É o único 'almoço grátis' comprovado das finanças: menos risco sem menos retorno esperado.",
+      "destrava": "Ótimo no papel. Mas comprar 50 ações, uma a uma, com lotes mínimos e 50 decisões de compra… quem tem tempo e dinheiro para isso?",
+      "visual": "Cinquenta moedas jogadas ao mesmo tempo: o resultado da soma é quase certo, mesmo com cada moeda sendo imprevisível.",
+      "interativo": "diversificacao",
+      "verificacao": {
+        "pergunta": "Uma carteira tem 40 ações, todas de construtoras. Ela está protegida contra o risco específico?",
+        "opcoes": [
+          "Sim — 40 ativos é diversificação de sobra",
+          "Não — os azares delas são o mesmo azar: juros e ciclo imobiliário",
+          "Depende do tamanho das construtoras"
+        ],
+        "correta": 1,
+        "explicacao": "Diversificação de verdade exige independência entre os riscos, não quantidade de tickers."
+      },
+      "rotulo": "DIVERSIFICAÇÃO"
+    },
+    {
+      "id": "fundo",
+      "era": "era-1",
+      "titulo": "Fundo de investimento",
+      "glifo": "🧺",
+      "magnitude": 1,
+      "pais": [
+        "diversificacao"
+      ],
+      "pos": {
+        "x": 230,
+        "y": 390
+      },
+      "problema": "A receita está clara — dezenas de empresas, setores variados — mas executá-la sozinho é um emprego: dinheiro para os lotes, tempo para acompanhar, disciplina para não bagunçar. A maioria desiste na terceira ordem de compra.",
+      "mecanismo": "O fundo de investimento resolve pela escala: milhares de pessoas colocam dinheiro num condomínio, e um gestor profissional compra a cesta por todos. Cada cotista vira dono de uma fatia proporcional de tudo. Com R$ 100 você é sócio de dezenas de empresas — algo impossível sozinho.",
+      "destrava": "Só que o gestor não trabalha de graça — e a promessa dele é ambiciosa: escolher as MELHORES ações, ganhar do mercado. Será que essa promessa se cumpre com frequência suficiente para pagar o que ele cobra? (Guarde também esta: fundos tradicionais têm um imposto que morde as cotas a cada seis meses — uma pegadinha que este mapa ainda vai revisitar.)",
+      "visual": "Uma cesta gigante comprada em mutirão: cada um leva para casa uma fatia do todo.",
+      "verificacao": {
+        "pergunta": "Com R$ 200, qual estrutura permite ser sócio de 60 empresas ao mesmo tempo?",
+        "opcoes": [
+          "Comprar 60 ações fracionadas no home broker",
+          "Uma cota de um fundo que carrega as 60",
+          "Nenhuma — R$ 200 é pouco para diversificar"
+        ],
+        "correta": 1,
+        "explicacao": "A cota é uma fatia proporcional da cesta inteira — a escala do condomínio faz o que o dinheiro pequeno não faz sozinho."
+      },
+      "rotulo": "FUNDO"
+    },
+    {
+      "id": "indice",
+      "era": "era-1",
+      "titulo": "Índice de mercado",
+      "glifo": "📏",
+      "magnitude": 1,
+      "pais": [
+        "fundo"
+      ],
+      "pos": {
+        "x": 230,
+        "y": 540
+      },
+      "problema": "O gestor cobra 2% ao ano prometendo 'ganhar do mercado'. Mas ganhar do mercado… medido como? Sem uma régua objetiva, qualquer resultado vira narrativa: 'o ano foi difícil', 'no longo prazo compensa'.",
+      "mecanismo": "A régua existe e chama-se índice de mercado: uma cesta teórica, de regras públicas, que resume um mercado inteiro em um número — o Ibovespa para a bolsa brasileira, o S&P 500 para a americana, o IMA-B para os títulos públicos de inflação. O índice não é um investimento: é a medida do que 'o mercado' fez. Contra ela, a conversa do gestor vira aritmética.",
+      "destrava": "E a aritmética é cruel: descontadas as taxas, a grande maioria dos fundos perde da própria régua no longo prazo. O que nos leva a uma ideia quase herética: e se, em vez de pagar caro para TENTAR bater a régua… a gente simplesmente COMPRASSE a régua? (Detalhe para guardar: se dá para medir títulos públicos com um índice, dá para comprá-los como cesta também — e essa cesta muda de preço todo dia. Estranho para algo chamado 'renda fixa', não? O mapa volta nisso.)",
+      "visual": "Uma régua fincada no chão do mercado: agora todo salto de gestor tem altura mensurável.",
+      "verificacao": {
+        "pergunta": "Um fundo de ações rendeu +18% no ano. O Ibovespa fez +25%. O gestor foi bem?",
+        "opcoes": [
+          "Sim — 18% é um ótimo retorno absoluto",
+          "Não — perdeu da régua por 7 pontos; você pagou por seleção que destruiu valor",
+          "Impossível avaliar com um ano só"
+        ],
+        "correta": 1,
+        "explicacao": "Retorno absoluto sem régua é narrativa. Contra o índice, o fundo entregou menos do que 'não fazer nada' teria entregado."
+      },
+      "rotulo": "ÍNDICE"
+    },
+    {
+      "id": "gestao-passiva",
+      "era": "era-1",
+      "titulo": "Gestão passiva",
+      "glifo": "⚖️",
+      "magnitude": 1,
+      "pais": [
+        "indice"
+      ],
+      "pos": {
+        "x": 230,
+        "y": 690
+      },
+      "problema": "Se a maioria dos gestores perde da régua depois dos custos, pagar 2% ao ano por tentativa parece um mau negócio estrutural — não um azar de escolha.",
+      "mecanismo": "A gestão passiva abraça a matemática: em vez de tentar bater o índice, replica-o. Comprar exatamente a cesta da régua não exige analistas nem palpites — exige um computador e disciplina. Por isso custa dez, vinte vezes menos. Você abre mão do sonho de ganhar do mercado em troca de uma garantia rara: nunca perder DELE por escolhas ruins.",
+      "destrava": "Falta o veículo. Os primeiros fundos passivos ainda tinham burocracia de fundo tradicional: aplicação com dias de espera, valores mínimos, resgate lento. Dava para embalar essa ideia em algo que se compra e vende num clique, como uma ação?",
+      "visual": "Fotocopiar a régua em vez de contratar um saltador: sai mais barato e a cópia nunca erra o tamanho.",
+      "verificacao": {
+        "pergunta": "Num mercado hipotético que rende exatamente 10% ao ano, o fundo ativo cobra 2% e o passivo 0,1%. Depois de 20 anos, quem provavelmente entregou mais ao cotista?",
+        "opcoes": [
+          "O ativo — bons gestores compensam a taxa",
+          "O passivo — a diferença de custo composto por 20 anos é quase impossível de superar",
+          "Empate: taxas pequenas não movem o resultado"
+        ],
+        "correta": 1,
+        "explicacao": "1,9 ponto ao ano composto por 20 anos vira ~45% de diferença acumulada — o gestor precisaria bater o mercado consistentemente só para empatar."
+      },
+      "rotulo": "GESTÃO PASSIVA"
+    },
+    {
+      "id": "etf",
+      "era": "era-2",
+      "titulo": "O ETF",
+      "glifo": "✦",
+      "magnitude": 2,
+      "pais": [
+        "gestao-passiva"
+      ],
+      "pos": {
+        "x": 230,
+        "y": 880
+      },
+      "problema": "Você quer a cesta do índice, quase de graça, mas com liberdade total: comprar de manhã, vender à tarde, qualquer valor, sem carência nem fila de resgate. O fundo tradicional não dá essa agilidade.",
+      "mecanismo": "O ETF — Exchange Traded Fund, fundo negociado em bolsa — é exatamente isso: um fundo de índice cujas cotas são listadas no pregão como se fossem ações. BOVA11 é o Ibovespa num ticker; IVVB11, o S&P 500; IMAB11, o Tesouro IPCA+. Você acabou de quase deduzi-lo: era a única peça que faltava entre a gestão passiva e o home broker. (Ele guarda um segredo sobre os dividendos que você recebe — ou melhor, que NÃO recebe. Já chegamos lá.)",
+      "destrava": "Mas espera: se a cota é negociada entre pessoas no pregão, quem garante que o preço dela acompanha o valor da cesta lá dentro? E quem fica na outra ponta quando você quer vender?",
+      "visual": "A cesta inteira do mercado com uma alça de ação: pega, paga, leva.",
+      "verificacao": {
+        "pergunta": "Qual combinação define um ETF?",
+        "opcoes": [
+          "Gestor escolhendo ações + negociação em bolsa",
+          "Replicar um índice + cotas negociadas no pregão",
+          "Replicar um índice + aplicação via gestora com D+3"
+        ],
+        "correta": 1,
+        "explicacao": "As duas heranças juntas: a passividade (réplica da régua) e a liquidez de bolsa (compra e venda no pregão)."
+      },
+      "rotulo": "O ETF"
+    },
+    {
+      "id": "liquidez",
+      "era": "era-2",
+      "titulo": "Liquidez & formador de mercado",
+      "glifo": "💧",
+      "magnitude": 2,
+      "pais": [
+        "etf"
+      ],
+      "pos": {
+        "x": 140,
+        "y": 1030
+      },
+      "problema": "Você põe uma ordem de venda num ETF pequeno às 14h de uma terça. E se ninguém quiser comprar naquele momento? Ficar preso num ativo 'líquido' seria trair a promessa central do veículo.",
+      "mecanismo": "Todo ETF da B3 tem um formador de mercado: uma instituição contratada para manter, o pregão inteiro, ordens de compra e de venda com spread limitado. Ele lucra o vão entre as pontas e, quando o estoque desequilibra, cria ou resgata cotas junto ao fundo trocando-as pela cesta de ações. Resultado: mesmo um ETF de pouco volume tem com quem negociar — a liquidez real vem do mecanismo, não só do movimento do dia.",
+      "destrava": "Esse mecanismo de criar e resgatar cotas esconde a resposta de uma pergunta melhor ainda: o que amarra o preço da cota ao valor da cesta?",
+      "visual": "Um quitandeiro contratado para nunca fechar a banca: sempre há preço de compra e de venda na tela.",
+      "verificacao": {
+        "pergunta": "Um ETF negocia só R$ 300 mil por dia. Você precisa vender R$ 50 mil. Vai conseguir a preço justo?",
+        "opcoes": [
+          "Dificilmente — volume baixo significa ficar preso",
+          "Provavelmente sim — o formador de mercado é obrigado a manter pontas com spread limitado",
+          "Só se aceitar desconto de 5% a 10%"
+        ],
+        "correta": 1,
+        "explicacao": "No ETF, o volume do dia subestima a liquidez: o formador cria e resgata cotas conforme a demanda, com spread contratualmente limitado."
+      },
+      "rotulo": "LIQUIDEZ"
+    },
+    {
+      "id": "taxa-adm",
+      "era": "era-2",
+      "titulo": "Taxa de administração",
+      "glifo": "🐌",
+      "magnitude": 2,
+      "pais": [
+        "etf"
+      ],
+      "pos": {
+        "x": 320,
+        "y": 1030
+      },
+      "problema": "Entre dois ETFs do MESMO índice — mesma cesta, mesmo retorno bruto — um cobra 0,1% e outro 0,8% ao ano. Parece detalhe: menos de um ponto percentual. Vale a pena perder tempo com isso?",
+      "mecanismo": "A taxa de administração é descontada do patrimônio do fundo todos os dias, silenciosamente — você nunca vê o boleto. E ela compõe: 0,7 ponto de diferença ao ano, reinvestido contra você por 30 anos, devora por volta de um quinto do patrimônio final. É o único número do investimento que é garantido, conhecido de antemão e escolhido por você.",
+      "destrava": "Taxa baixa conquistada. Mas barato não basta: será que o ETF entrega fielmente o índice que promete — ou fica devendo um pouquinho todo ano?",
+      "visual": "Uma bola de neve girando ao contrário: a mesma composição que multiplica patrimônio, multiplicando custo.",
+      "interativo": "taxa-adm",
+      "verificacao": {
+        "pergunta": "Dois ETFs replicam o mesmo índice por 30 anos. A taxa: 0,1% vs 1,0% a.a. A diferença final no bolso fica mais perto de…",
+        "opcoes": [
+          "~1% — é só a diferença das taxas",
+          "~9% — a diferença anual vezes alguns anos",
+          "~20% ou mais — a diferença composta ano sobre ano"
+        ],
+        "correta": 2,
+        "explicacao": "0,9 ponto ao ano por 30 anos não soma — compõe: (1,009)³⁰ ≈ 1,31, e o efeito sobre o montante final passa de 20%."
+      },
+      "rotulo": "TAXA DE ADM."
+    },
+    {
+      "id": "inav",
+      "era": "era-2",
+      "titulo": "Cota vs. valor da cesta (iNAV)",
+      "glifo": "🔍",
+      "magnitude": 2,
+      "pais": [
+        "liquidez"
+      ],
+      "pos": {
+        "x": 110,
+        "y": 1180
+      },
+      "problema": "O preço da cota nasce de gente negociando no pregão — e gente entra em pânico, se empolga, erra. O que impede a cota de valer R$ 90 enquanto a cesta lá dentro vale R$ 100?",
+      "mecanismo": "Arbitragem. O valor da cesta por cota (o iNAV, valor patrimonial estimado em tempo real) é público. Se a cota cai abaixo dele, participantes autorizados compram cotas baratas, resgatam a cesta cara e embolsam a diferença — e essa própria compra puxa a cota de volta. O desvio existe, mas é caçado por lucro em segundos. No ETF, o mercado se autocorrige por ganância.",
+      "destrava": "Preço amarrado ao valor, liquidez garantida, custo baixo. O veículo está completo — falta o piloto. Como é, na prática, colocar dinheiro nisso?",
+      "visual": "Um elástico entre o preço e o valor: estica, mas sempre repuxa.",
+      "verificacao": {
+        "pergunta": "Num dia de pânico, a cota de um ETF cai 3% ABAIXO do iNAV. O que tende a acontecer nos minutos seguintes?",
+        "opcoes": [
+          "Nada — pânico não tem correção",
+          "Arbitradores compram a cota com desconto e o vão se fecha",
+          "O fundo suspende as negociações até acalmar"
+        ],
+        "correta": 1,
+        "explicacao": "Desconto virou oportunidade de lucro sem risco direcional: comprar cota, resgatar cesta. A caça ao lucro fecha o vão."
+      },
+      "rotulo": "COTA VS. CESTA"
+    },
+    {
+      "id": "tracking",
+      "era": "era-2",
+      "titulo": "Aderência (tracking)",
+      "glifo": "📡",
+      "magnitude": 2,
+      "pais": [
+        "taxa-adm"
+      ],
+      "pos": {
+        "x": 330,
+        "y": 1180
+      },
+      "problema": "O contrato do ETF é 'entregar o índice'. Mas taxa, custos de transação e a mecânica de reinvestir proventos criam um atrito silencioso. Como saber se o seu ETF cumpre o combinado — ou fica devendo além do inevitável?",
+      "mecanismo": "Compare as duas curvas, do ETF e do índice, no mesmo período: a distância que se acumula é o tracking difference, e sua oscilação é o tracking error. Regra prática: um bom ETF fica atrás do índice aproximadamente pela taxa — nem muito mais, nem de forma errática. É o teste de qualidade que separa dois ETFs 'iguais' no papel.",
+      "destrava": "Você agora avalia um ETF melhor que muito profissional: custo E aderência. Hora de apertar o botão de comprar.",
+      "visual": "Duas linhas quase gêmeas no gráfico: o vão entre elas é o que o veículo cobra (e o que ele vaza).",
+      "verificacao": {
+        "pergunta": "O índice rendeu +10,0%. O ETF, com taxa de 0,2%, rendeu +9,1%. O que isso indica?",
+        "opcoes": [
+          "Normal — ETF sempre rende menos que o índice",
+          "Alerta — o atraso (0,9 pt) é mais de 4× a taxa: há atrito além do contratado",
+          "Erro do índice, não do fundo"
+        ],
+        "correta": 1,
+        "explicacao": "Ficar atrás pela taxa é esperado; ficar atrás por múltiplos dela é sinal de má replicação — compare com concorrentes do mesmo índice."
+      },
+      "rotulo": "ADERÊNCIA"
+    },
+    {
+      "id": "como-comprar",
+      "era": "era-3",
+      "titulo": "A primeira compra",
+      "glifo": "🛒",
+      "magnitude": 2,
+      "pais": [
+        "liquidez"
+      ],
+      "pos": {
+        "x": 230,
+        "y": 1370
+      },
+      "problema": "Teoria completa, conta na corretora aberta — e a tela do home broker devolve seu olhar com um book de ofertas, três tipos de ordem e um campo de quantidade. O medo agora é operacional: apertar o botão errado.",
+      "mecanismo": "Comprar ETF é comprar ação: digite o ticker (BOVA11), a quantidade (a maioria negocia a partir de 1 cota — dezenas de reais), e prefira ordem limitada — você fixa o preço máximo que aceita pagar, em vez de aceitar qualquer preço do momento. Confira o spread (a distância entre a melhor compra e a melhor venda) e pronto: você é dono de uma fatia do mercado inteiro. A partir daqui, a história deste mapa é a SUA história.",
+      "destrava": "A compra saiu. Mas quanto ela custou de verdade — além do preço que apareceu na nota?",
+      "visual": "O book de ofertas como um balcão de feira: dos dois lados, preços gritados; você escolhe o seu e fecha negócio.",
+      "verificacao": {
+        "pergunta": "No book do ETF: melhor venda R$ 100,10, melhor compra R$ 99,90. Você envia ordem limitada de compra a R$ 100,00. O que acontece?",
+        "opcoes": [
+          "Executa na hora a R$ 100,10",
+          "Fica no book esperando alguém vender a R$ 100,00 ou menos",
+          "É cancelada por estar fora do spread"
+        ],
+        "correta": 1,
+        "explicacao": "Ordem limitada nunca paga mais que o seu teto: ela entra na fila e só executa se o mercado vier até você."
+      },
+      "rotulo": "PRIMEIRA COMPRA"
+    },
+    {
+      "id": "custos",
+      "era": "era-3",
+      "titulo": "Custos totais",
+      "glifo": "🧾",
+      "magnitude": 2,
+      "pais": [
+        "como-comprar"
+      ],
+      "pos": {
+        "x": 140,
+        "y": 1520
+      },
+      "problema": "Corretagem zero virou padrão — e no entanto seu retorno realizado fica sempre um pouco atrás da conta de padaria. Se ninguém cobrou boleto, quem está levando a diferença?",
+      "mecanismo": "Os custos de ETF vêm em três camadas: os visíveis (corretagem, se houver, e emolumentos de bolsa — centavos por ordem), o silencioso (a taxa de administração, já descontada da cota todo dia) e o invisível (o spread: comprar na ponta de venda e vender na de compra custa o vão do book a cada rodada). Corolário direto: quem gira a carteira paga o spread muitas vezes; quem acumula, quase nunca.",
+      "destrava": "Falta o sócio de todos os lucros do Brasil: o Leão. E com ETFs ele tem regras próprias — algumas que surpreendem até veteranos.",
+      "visual": "Um iceberg de custos: corretagem na ponta visível; taxa e spread na massa submersa.",
+      "verificacao": {
+        "pergunta": "Spread típico de 0,10%. Investidor A gira a posição 20 vezes no ano; investidor B compra e segura. Quanto o giro custou só de spread para A?",
+        "opcoes": [
+          "~0,1% — o spread se paga uma vez",
+          "~2% do patrimônio — 0,1% a cada rodada de ida e volta",
+          "Nada, se a corretagem for zero"
+        ],
+        "correta": 1,
+        "explicacao": "O spread é cobrado pelo book a cada travessia. 20 giros × ~0,1% ≈ 2% — silenciosamente, sem nota de cobrança."
+      },
+      "rotulo": "CUSTOS TOTAIS"
+    },
+    {
+      "id": "dividendos",
+      "era": "era-3",
+      "titulo": "Onde estão os dividendos?",
+      "glifo": "🔄",
+      "magnitude": 3,
+      "pais": [
+        "como-comprar"
+      ],
+      "pos": {
+        "x": 320,
+        "y": 1520
+      },
+      "problema": "Primeiro mês como cotista de BOVA11. As empresas da cesta pagaram dividendos — Petrobras, bancos, elétricas — mas sua conta não recebeu um centavo. Cadê o dinheiro?",
+      "mecanismo": "Está dentro da cota — este é o segredo prometido lá na estrela do ETF. Os ETFs de ações brasileiros recebem os dividendos da cesta e os reinvestem automaticamente no próprio fundo: a cota fica mais valiosa em vez de pingar dinheiro na conta. Você não perdeu nada; trocou o pingado pelo acúmulo — o reinvestimento, que é o motor do juro composto, vem de fábrica e sem você pagar spread para reinvestir.",
+      "destrava": "Acumular sem vazamento é ótimo para crescer. Mas e quando você QUISER o dinheiro — como o Leão trata a saída?",
+      "visual": "Uma árvore que não deixa cair os frutos: enterra-os nas próprias raízes e engrossa o tronco.",
+      "verificacao": {
+        "pergunta": "Quem vive de renda e precisa de dinheiro mensal do seu ETF de ações brasileiro deve…",
+        "opcoes": [
+          "Esperar o dia do pagamento de dividendos do ETF",
+          "Vender uma pequena quantidade de cotas periodicamente",
+          "Trocar por um fundo tradicional: ETF não serve para renda"
+        ],
+        "correta": 1,
+        "explicacao": "O ETF brasileiro de ações não distribui — o valor dos proventos engorda a cota. 'Renda' com ETF se constrói vendendo fatias do tronco que os frutos engrossaram."
+      },
+      "rotulo": "DIVIDENDOS?"
+    },
+    {
+      "id": "tributacao",
+      "era": "era-3",
+      "titulo": "Tributação",
+      "glifo": "🏛️",
+      "magnitude": 3,
+      "pais": [
+        "custos"
+      ],
+      "pos": {
+        "x": 140,
+        "y": 1670
+      },
+      "problema": "Você vendeu R$ 15 mil de BOVA11 com lucro num mês e não se preocupou: 'vendas de até R$ 20 mil em ações são isentas'. A regra que todo investidor de ações conhece… não era para valer aqui também?",
+      "mecanismo": "Não vale — e essa é a pegadinha tributária mais cara do mundo dos ETFs. A isenção dos R$ 20 mil é exclusiva de ações à vista; ETF de ações paga 15% sobre o ganho em qualquer valor de venda (20% em day trade), apurado e recolhido por você via DARF. ETFs de renda fixa têm tabela própria pelo prazo médio da carteira (25%, 20% ou 15%), retida na fonte. E a promessa antiga do mapa se paga aqui: o come-cotas dos fundos tradicionais — aquele imposto que morde a cada seis meses — NÃO existe em ETF nenhum. Seu dinheiro compõe bruto até o dia em que você decide vender.",
+      "destrava": "Custos e impostos mapeados. Agora a pergunta que define tudo: comprar ETF… de quê? Bem-vindo aos motores.",
+      "visual": "Uma cascata com três degraus: bruto → custos → líquido; o come-cotas é o degrau que o ETF removeu.",
+      "verificacao": {
+        "pergunta": "Ana vendeu R$ 18 mil em AÇÕES com lucro de R$ 2 mil. Bia vendeu R$ 18 mil de um ETF de ações com o mesmo lucro. Quem deve IR neste mês?",
+        "opcoes": [
+          "Nenhuma — ambas venderam abaixo de R$ 20 mil",
+          "Só Bia: a isenção dos R$ 20 mil não alcança ETFs (15% sobre o ganho, via DARF)",
+          "Ambas: lucro é sempre tributado"
+        ],
+        "correta": 1,
+        "explicacao": "A isenção de R$ 20 mil/mês é exclusiva de ações à vista. Em ETF de ações, o ganho paga 15% em qualquer volume — e o recolhimento é por conta do investidor."
+      },
+      "rotulo": "TRIBUTAÇÃO"
+    },
+    {
+      "id": "rv-brasil",
+      "era": "era-4",
+      "titulo": "Motor 1 · Bolsa Brasil",
+      "glifo": "🏙️",
+      "magnitude": 2,
+      "pais": [
+        "como-comprar"
+      ],
+      "pos": {
+        "x": 230,
+        "y": 1860
+      },
+      "problema": "Você sabe operar o veículo — mas o mapa dos destinos está em branco. Primeira escolha natural: o mercado que você conhece, na moeda em que você vive.",
+      "mecanismo": "Os ETFs amplos de bolsa brasileira são o motor doméstico: BOVA11/BOVV11 (Ibovespa, as gigantes), PIBB11 (IBrX-50, o veterano de 2004 com taxa de 0,059%), SMAL11 (small caps) e DIVO11 (boas pagadoras de dividendos). O motor gira com lucros das empresas e, principalmente, com o ciclo de juros local: Selic em queda é vento a favor; Selic subindo, vento contra.",
+      "destrava": "Um motor só, atrelado a um único país — o mesmo país do seu emprego e da sua moeda. Não estamos repetindo, em escala nacional, o erro da primeira estrela do mapa?",
+      "visual": "A cidade inteira num ticker: quando o país prospera, o motor ronca.",
+      "verificacao": {
+        "pergunta": "O Banco Central sinaliza um longo ciclo de CORTE de juros. Sobre o motor Brasil, o que a história dos ciclos sugere?",
+        "opcoes": [
+          "Nada — juros e bolsa são mundos separados",
+          "Vento a favor — o desconto sobre lucros futuros diminui e a bolsa tende a reprecificar para cima",
+          "Vento contra — juro menor derruba os lucros dos bancos, que dominam o índice"
+        ],
+        "correta": 1,
+        "explicacao": "Juro é a gravidade dos preços: caindo, o valor presente dos lucros futuros sobe — historicamente os grandes ciclos de alta da bolsa brasileira nasceram com a Selic cedendo."
+      },
+      "rotulo": "BOLSA BRASIL"
+    },
+    {
+      "id": "smallcaps-fatores",
+      "era": "era-4",
+      "titulo": "Small caps & fatores",
+      "glifo": "🌱",
+      "magnitude": 2,
+      "pais": [
+        "rv-brasil"
+      ],
+      "pos": {
+        "x": 90,
+        "y": 2010
+      },
+      "problema": "O índice amplo é dominado pelas gigantes — bancos, commodities. E a tese clássica de que empresas menores têm mais espaço para crescer? E a de que boas pagadoras de dividendos atravessam crises melhor? O índice cheio dilui qualquer inclinação.",
+      "mecanismo": "ETFs de fator inclinam a cesta por uma característica, mantendo a diversificação dentro do recorte: SMAL11 (tamanho), DIVO11 (dividendos), GOVE11 (governança), ISUS11 (sustentabilidade), e os setoriais FIND11/MATB11 (financeiro, materiais). É o meio-termo honesto entre comprar o mercado e escolher ações: você aposta numa característica, não numa empresa.",
+      "destrava": "Inclinações mapeadas — mas todas ainda dentro do mesmo país. A dor da concentração nacional continua aberta…",
+      "visual": "A mesma floresta, com a lupa sobre as mudas: mais crescimento possível, mais fragilidade nas geadas.",
+      "verificacao": {
+        "pergunta": "Em 2021–22, a Selic saiu de 2% para quase 14%. O que a mecânica deste mapa prevê para as small caps NESSE período, em relação ao índice amplo?",
+        "opcoes": [
+          "Caíram mais — empresas menores dependem mais de crédito e de crescimento distante",
+          "Caíram menos — são pequenas demais para o juro importar",
+          "Idêntico ao índice — fator não muda ciclo"
+        ],
+        "correta": 0,
+        "explicacao": "Juro alto pune quem depende de financiamento e de lucros longínquos — o perfil típico da small cap. O SMAL11 amargou queda bem maior que o BOVA11 nesse ciclo."
+      },
+      "rotulo": "SMALL & FATORES"
+    },
+    {
+      "id": "internacional",
+      "era": "era-4",
+      "titulo": "Motor 2 · O mundo (e o dólar)",
+      "glifo": "🌍",
+      "magnitude": 2,
+      "pais": [
+        "rv-brasil"
+      ],
+      "pos": {
+        "x": 370,
+        "y": 2010
+      },
+      "problema": "Seu emprego, seu aluguel e seus investimentos falam português. Uma crise brasileira — fiscal, política, cambial — atinge todos ao mesmo tempo. É a lição da primeira estrela, agora em escala de país.",
+      "mecanismo": "ETFs internacionais listados na B3 compram o exterior sem sair do home broker: IVVB11 (S&P 500), WRLD11 (o mundo inteiro), NASD11 (tecnologia), XINA11 (China). E cada um embute dois motores: o índice lá fora E o dólar aqui dentro — como o ETF é cotado em reais, quando o real se enfraquece a cota sobe junto. Historicamente, o dólar dispara exatamente quando o Brasil apanha: o segundo motor é também um amortecedor.",
+      "destrava": "Bolsa daqui, bolsa de fora, dólar… e os ativos que não são bolsa nem moeda de país nenhum?",
+      "visual": "Um carro com dois motores que raramente falham juntos: quando o daqui engasga, o de fora (movido a dólar) empurra.",
+      "verificacao": {
+        "pergunta": "Num trimestre, o S&P 500 sobe 5% em dólares, mas o real se VALORIZA 8% frente ao dólar. O IVVB11, cotado em reais, tende a…",
+        "opcoes": [
+          "Subir ~5% — segue o índice",
+          "Cair ~3% — o câmbio comeu o ganho do índice",
+          "Subir ~13% — os motores se somam sempre"
+        ],
+        "correta": 1,
+        "explicacao": "Os dois motores giram juntos mas podem girar em sentidos opostos: 1,05 × (1/1,08) ≈ 0,97. No curto prazo, o câmbio pode dominar; no longo, os dois somam."
+      },
+      "rotulo": "MUNDO + DÓLAR"
+    },
+    {
+      "id": "renda-fixa-etf",
+      "era": "era-4",
+      "titulo": "Motor 3 · Renda fixa (que oscila)",
+      "glifo": "⚓",
+      "magnitude": 3,
+      "pais": [
+        "rv-brasil"
+      ],
+      "pos": {
+        "x": 140,
+        "y": 2160
+      },
+      "problema": "Os motores de bolsa despencam 30%, 40% nas crises. A carteira precisa de uma âncora — e você quer a âncora com a mesma praticidade do resto: um ticker, sem vencimento, sem come-cotas.",
+      "mecanismo": "Os ETFs de renda fixa empacotam cestas de títulos: LFTS11/LFTB11 (Tesouro Selic — o caixa), IMAB11/B5P211/IB5M11 (Tesouro IPCA+ — juro real), IRFM11 (prefixados curtos), DEBB11 (debêntures). E aqui se paga a promessa plantada na estrela do índice: a cota muda de preço TODO DIA. É a marcação a mercado — quando o juro sobe, títulos já emitidos a taxas menores valem menos, e quanto mais longo o título, maior o tranco. 'Fixa' é a regra do título no vencimento; o caminho até lá balança. O IMAB11 já caiu mais de 10% em ciclos de alta de juros, sem nenhum calote envolvido.",
+      "destrava": "Quatro motores na garagem: Brasil, mundo, juros — e os satélites. Falta o mais contraintuitivo: os ativos que não prometem nada a ninguém.",
+      "visual": "A gangorra dos juros: taxa sobe → preço do título antigo desce; o braço mais comprido (prazo longo) balança mais.",
+      "interativo": "gangorra-juros",
+      "verificacao": {
+        "pergunta": "A Selic sobe 3 pontos em um ano. O que a gangorra prevê para B5P211 (títulos IPCA+ curtos) vs IB5M11 (IPCA+ longos)?",
+        "opcoes": [
+          "Os dois caem igual — mesma classe, mesmo tombo",
+          "IB5M11 cai bem mais — braço mais comprido da gangorra",
+          "B5P211 cai mais — títulos curtos vencem logo e sofrem o juro novo primeiro"
+        ],
+        "correta": 1,
+        "explicacao": "A sensibilidade ao juro (duration) cresce com o prazo: o título longo desconta muitos anos de fluxo pela taxa nova — o tranco é proporcional ao comprimento do braço."
+      },
+      "rotulo": "RENDA FIXA"
+    },
+    {
+      "id": "cripto-etf",
+      "era": "era-4",
+      "titulo": "Satélites · Cripto & ouro",
+      "glifo": "🪙",
+      "magnitude": 2,
+      "pais": [
+        "internacional"
+      ],
+      "pos": {
+        "x": 320,
+        "y": 2160
+      },
+      "problema": "Bitcoin e ouro não dependem de lucro de empresa, cupom de governo nem de país específico — por isso atraem como diversificadores. Mas o acesso direto é hostil: carteira digital e chave privada de um lado, ouro físico e custódia do outro. Um erro operacional pode custar tudo.",
+      "mecanismo": "A B3 empacotou os dois: HASH11 (cesta de criptoativos), QBTC11/BITH11 (Bitcoin puro) e GOLD11 (ouro em reais, que soma a variação do metal com a do dólar). A estrutura de fundo regulado resolve a operação: custódia institucional, compra pelo home broker, IR de renda variável. O que ela NÃO resolve é a natureza dos ativos: cripto já caiu 70% do topo mais de uma vez, e ouro passa décadas de lado antes de brilhar num surto.",
+      "destrava": "Garagem completa: cinco famílias de motores, cada uma com temperamento próprio. A pergunta inevitável: QUANTO de cada um?",
+      "visual": "Apimentar o prato: o tempero certo realça; a mão pesada arruína o jantar.",
+      "verificacao": {
+        "pergunta": "Um investidor põe 40% da carteira em HASH11 'porque é o futuro'. Pela lógica do mapa, qual o problema?",
+        "opcoes": [
+          "Nenhum — convicção é parte do jogo",
+          "Uma queda histórica de ~70% na posição levaria ~28% da carteira toda — tamanho que transforma tese em roleta",
+          "HASH11 é proibido para pessoa física acima de 10%"
+        ],
+        "correta": 1,
+        "explicacao": "Posição se dimensiona pelo pior cenário histórico, não pela convicção: satélite de volatilidade extrema pede peso que você aguente ver cair pela metade sem vender no fundo."
+      },
+      "rotulo": "CRIPTO & OURO"
+    },
+    {
+      "id": "alocacao",
+      "era": "era-5",
+      "titulo": "Alocação de ativos",
+      "glifo": "🗺️",
+      "magnitude": 2,
+      "pais": [
+        "renda-fixa-etf",
+        "cripto-etf"
+      ],
+      "pos": {
+        "x": 230,
+        "y": 2350
+      },
+      "problema": "Cinco motores conhecidos — e uma paralisia nova: quanto em cada um? 10% de cripto ou 1%? Metade em renda fixa ou um quarto? Cada palpite parece arbitrário.",
+      "mecanismo": "A pesquisa clássica de finanças dá a resposta desconfortável: a divisão entre classes explica a esmagadora maioria da variação de retorno de uma carteira — muito mais que a escolha dos ativos dentro delas. A alocação se decide por duas perguntas SUAS, não do mercado: prazo (quando você vai precisar do dinheiro?) e estômago (qual queda você atravessa sem vender?). Prazo longo e estômago forte → mais motores de crescimento; prazo curto ou sono leve → mais âncora.",
+      "destrava": "Pesos definidos no papel. Mas por que a mistura funciona TÃO melhor do que a soma das partes sugere? Há uma força invisível entre os motores…",
+      "visual": "O esqueleto vem antes dos órgãos: primeiro os pesos das classes, depois os tickers.",
+      "verificacao": {
+        "pergunta": "Investidora de 30 anos, aposentadoria aos 60, admite ver a carteira cair 30% sem vender. O que domina a decisão de alocação dela?",
+        "opcoes": [
+          "A previsão dos analistas para a bolsa no próximo ano",
+          "O prazo de 30 anos e o estômago para 30% de queda → maioria em motores de crescimento",
+          "A rentabilidade dos últimos 12 meses de cada classe"
+        ],
+        "correta": 1,
+        "explicacao": "Alocação é função do investidor (prazo + tolerância), não do noticiário: com 30 anos pela frente, a volatilidade é custo suportável do retorno composto."
+      },
+      "rotulo": "ALOCAÇÃO"
+    },
+    {
+      "id": "correlacao",
+      "era": "era-5",
+      "titulo": "Correlação",
+      "glifo": "🌊",
+      "magnitude": 3,
+      "pais": [
+        "alocacao"
+      ],
+      "pos": {
+        "x": 140,
+        "y": 2500
+      },
+      "problema": "Sua carteira tem 5 ETFs e parece diversificada. Aí vem a crise brasileira e BOVA11, SMAL11 e DIVO11 caem juntos, no mesmo dia, quase na mesma proporção. Cinco nomes, um único destino?",
+      "mecanismo": "O que protege não é o número de ativos — é a correlação entre eles: a tendência de reagirem juntos (ou não) ao mesmo evento. Três ETFs de bolsa brasileira têm correlação altíssima: são o mesmo motor com carenagens diferentes. Já bolsa Brasil × dólar historicamente se movem em sentidos OPOSTOS nas crises locais — juntar os dois é o eco da segunda estrela do mapa, agora com régua: espalhar entre coisas que não caem juntas não aumenta o retorno médio, mas encolhe os trancos. E o tranco menor é justamente o que impede o erro fatal: vender no fundo.",
+      "destrava": "Mas mesmo a carteira bem correlacionada desanda sozinha: o que sobe passa a pesar demais. Quem devolve os pesos ao lugar?",
+      "visual": "Espalhar não reduz o mar — reduz o enjoo: ondas que se cancelam deixam o barco firme na mesma água.",
+      "interativo": "correlacao",
+      "verificacao": {
+        "pergunta": "Qual dupla oferece MAIS proteção mútua numa crise tipicamente brasileira?",
+        "opcoes": [
+          "BOVA11 + SMAL11 — dois ETFs, o dobro da proteção",
+          "BOVA11 + IVVB11 — bolsa local + (mundo × dólar), que historicamente sobem em momentos opostos",
+          "BOVA11 + DIVO11 — dividendos protegem na queda"
+        ],
+        "correta": 1,
+        "explicacao": "BOVA, SMAL e DIVO compartilham o motor Brasil (correlação alta). O IVVB11 carrega o dólar, que costuma disparar exatamente quando a bolsa local afunda."
+      },
+      "rotulo": "CORRELAÇÃO"
+    },
+    {
+      "id": "rebalanceamento",
+      "era": "era-5",
+      "titulo": "Rebalanceamento",
+      "glifo": "♻️",
+      "magnitude": 2,
+      "pais": [
+        "alocacao"
+      ],
+      "pos": {
+        "x": 320,
+        "y": 2500
+      },
+      "problema": "Você definiu 60/40 entre crescimento e âncora. Dezoito meses de bolsa forte depois, a carteira está 75/25 — mais arriscada do que você decidiu, sem que você tenha decidido nada. E vender o que está subindo dói.",
+      "mecanismo": "Rebalancear é devolver a carteira aos pesos combinados, em datas marcadas (a cada 6 ou 12 meses) ou por gatilho (desvio acima de 5 pontos). O efeito colateral é a genialidade: o método FORÇA vender um pouco do que subiu e comprar o que caiu — comprar barato e vender caro por procedimento, não por coragem. É a única estratégia que transforma a volatilidade dos motores em disciplina, sem exigir nenhuma previsão.",
+      "destrava": "Alocar, correlacionar, rebalancear — o sistema está completo. Falta dar nome aos bois: como ficam carteiras inteiras, de verdade, montadas assim?",
+      "visual": "Podar a árvore que cresceu demais e regar a que ficou para trás — o pomar inteiro rende mais que qualquer árvore solta.",
+      "verificacao": {
+        "pergunta": "Meta 50/50 entre BOVA11 e IMAB11. Após um crash, a carteira está 35/65. Rebalancear significa…",
+        "opcoes": [
+          "Vender BOVA11 — a queda provou que era arriscado demais",
+          "Vender IMAB11 e comprar BOVA11 até voltar a 50/50 — comprando bolsa barata por procedimento",
+          "Esperar a bolsa se recuperar para mexer"
+        ],
+        "correta": 1,
+        "explicacao": "O rebalanceamento compra sistematicamente o que caiu — é o mecanismo que transforma o pânico alheio em preço médio a seu favor, sem precisar de coragem no dia."
+      },
+      "rotulo": "REBALANCEAR"
+    },
+    {
+      "id": "carteiras-modelo",
+      "era": "era-5",
+      "titulo": "Carteiras modelo",
+      "glifo": "🧭",
+      "magnitude": 2,
+      "pais": [
+        "correlacao",
+        "rebalanceamento"
+      ],
+      "pos": {
+        "x": 230,
+        "y": 2650
+      },
+      "problema": "Princípios entendidos — mas entre eles e a primeira ordem de compra existe um abismo de exemplos concretos. Como uma carteira DE VERDADE combina os motores?",
+      "mecanismo": "Uma carteira de ETFs é você administrando seu próprio fundo de fundos — de graça. As quatro carteiras modelo do Atlas (Âncora, Travessia, Mar Aberto e Volta ao Mundo) mostram o espectro: da conservadora com 70% de âncora à global com 80% dolarizado. Cada uma tem backtest real contra o CDI na página de carteiras — não para copiar, mas para calibrar: veja a QUEDA MÁXIMA de cada uma e pergunte-se qual você atravessaria sem vender.",
+      "destrava": "Sua carteira vai atravessar tempestades que este mapa ainda não viu. Última estrela: o que a história dos ciclos ensina sobre elas?",
+      "visual": "Quatro bússolas calibradas para estômagos diferentes — o norte (disciplina) é o mesmo em todas.",
+      "verificacao": {
+        "pergunta": "Entre duas carteiras modelo, a A rendeu 11% a.a. com queda máxima de -8%; a B, 14% a.a. com queda máxima de -35%. Para quem sabe que venderia tudo numa queda de 20%, qual é a carteira CERTA?",
+        "opcoes": [
+          "B — 3 pontos a mais ao ano compõem muito em décadas",
+          "A — os 14% da B são teóricos para quem venderia no -20% e travaria a perda",
+          "Tanto faz — no longo prazo tudo se recupera"
+        ],
+        "correta": 1,
+        "explicacao": "O retorno da carteira só é seu se você permanecer nela. A queda máxima suportável — não o retorno máximo sonhado — é o que define a carteira certa."
+      },
+      "rotulo": "CARTEIRAS"
+    },
+    {
+      "id": "ciclos",
+      "era": "era-6",
+      "titulo": "Os ciclos de mercado",
+      "glifo": "🌗",
+      "magnitude": 3,
+      "pais": [
+        "carteiras-modelo"
+      ],
+      "pos": {
+        "x": 230,
+        "y": 2840
+      },
+      "problema": "Sua carteira está montada — e em algum momento vai cair 20% num trimestre. Nesse dia, todos os conceitos deste mapa valerão menos que uma única pergunta: o que você vai FAZER?",
+      "mecanismo": "Os juros são a gravidade dos preços: Selic subindo comprime bolsa, títulos longos e cripto, e engorda o pós-fixado; Selic caindo inverte tudo. Os ciclos recentes contam sempre a mesma história com figurinos diferentes — 2015-16 (recessão: bolsa -40%, dólar +80%), 2020 (COVID: -45% e recuperação em meses), 2021-23 (Selic 2%→13,75%: inverno de tudo que é longo). As classes se REVEZAM no pódio; a campeã de um ciclo é frequentemente a lanterna do seguinte. Por isso a resposta para 'o que fazer na queda' foi definida ANTES dela: rebalancear — e a régua giratória dos ciclos é exatamente o que faz o rebalanceamento render.",
+      "destrava": "O mapa termina onde a sua história começa: com dados atualizados todos os dias nas páginas do Atlas — e uma carteira que já sabe o que fazer em qualquer estação.",
+      "visual": "As estações do mercado: ninguém adianta o inverno, mas quem plantou para as quatro estações colhe em todas.",
+      "verificacao": {
+        "pergunta": "Crise aguda: sua carteira diversificada cai 18% e o noticiário prevê o fim do mundo. Pelo sistema completo deste mapa, sua ação é…",
+        "opcoes": [
+          "Vender e esperar a poeira baixar — preservar o que sobrou",
+          "Seguir o plano: rebalancear, comprando os motores que mais caíram com a âncora que segurou",
+          "Dobrar a posição em cripto — é a que mais sobe nas recuperações"
+        ],
+        "correta": 1,
+        "explicacao": "O plano foi feito para este dia: a âncora existe para financiar a compra dos motores baratos. Vender no fundo é o único erro que nenhum ciclo devolve."
+      },
+      "rotulo": "OS CICLOS"
+    }
+  ],
+  "ecos": [
+    {
+      "entre": [
+        "diversificacao",
+        "correlacao"
+      ],
+      "frase": "Espalhar não reduz o mar — reduz o enjoo."
+    },
+    {
+      "entre": [
+        "gestao-passiva",
+        "taxa-adm"
+      ],
+      "frase": "A taxa de administração é a bola de neve girando ao contrário."
+    },
+    {
+      "entre": [
+        "indice",
+        "tracking"
+      ],
+      "frase": "A régua só serve se o instrumento não entortar no caminho."
+    },
+    {
+      "entre": [
+        "taxa-adm",
+        "tributacao"
+      ],
+      "frase": "Custo e imposto são os únicos números garantidos da sua carteira — e os únicos que você escolhe."
+    },
+    {
+      "entre": [
+        "dividendos",
+        "rebalanceamento"
+      ],
+      "frase": "Reinvestir sem decidir é a forma mais antiga de disciplina automática."
+    },
+    {
+      "entre": [
+        "internacional",
+        "ciclos"
+      ],
+      "frase": "Quando o Brasil espirra, o dólar é o lenço."
+    },
+    {
+      "entre": [
+        "renda-fixa-etf",
+        "ciclos"
+      ],
+      "frase": "A gangorra dos juros balança até o que se chama de 'fixa'."
+    },
+    {
+      "entre": [
+        "concentracao",
+        "cripto-etf"
+      ],
+      "frase": "Volatilidade extrema cobra da carteira a mesma lição da primeira estrela: tamanho é destino."
+    },
+    {
+      "entre": [
+        "etf",
+        "carteiras-modelo"
+      ],
+      "frase": "Uma carteira de ETFs é um fundo de fundos que você administra de graça."
+    }
+  ]
+}

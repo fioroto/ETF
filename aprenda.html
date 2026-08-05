@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A trilha · Atlas ETF</title>
+  <meta name="description" content="Aprenda ETFs do zero numa trilha interativa: 24 conceitos encadeados como estrelas que se acendem quando você prova que entendeu.">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="stylesheet" href="./assets/css/trilha.css">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <div class="trilha-topbar" id="trilha-topbar" hidden>
+    <div class="container">
+      <div class="trilha-status">
+        <span class="patente" id="patente">Observador do céu</span>
+        <div class="progress-bar"><div class="fill" id="progress-fill" style="width:0%"></div></div>
+        <span class="pct" id="progress-pct">0%</span>
+      </div>
+      <nav class="era-nav" id="era-nav" aria-label="Navegar pelas eras"></nav>
+    </div>
+  </div>
+
+  <main>
+    <section class="container hero" style="padding-bottom: 12px;">
+      <p class="section-kicker">A trilha</p>
+      <h1>Cada estrela nasce de <em>uma dor</em></h1>
+      <p class="lead">
+        Este mapa não é um glossário: é uma genealogia. Cada conceito aparece como solução do
+        problema criado pelo anterior — toque numa estrela disponível, sinta a dor, veja o
+        mecanismo e prove que entendeu para acendê-la. Estrelas acesas destravam as próximas;
+        pares de estrelas distantes revelam <em>ecos</em>. Seu progresso fica salvo neste navegador.
+      </p>
+      <p><button class="btn" id="btn-reset" style="font-size:0.82rem; padding:6px 14px;">Recomeçar do zero</button></p>
+    </section>
+
+    <div class="mapa-wrap">
+      <svg id="mapa-svg" role="list" aria-label="Mapa de conceitos da trilha"></svg>
+    </div>
+  </main>
+
+  <div class="sheet-backdrop" id="sheet-backdrop"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Detalhe do conceito">
+    <div class="grabber"></div>
+    <div id="sheet-content"></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="trilha-overlay" id="overlay-intro" hidden>
+    <div class="box">
+      <h2 id="intro-titulo">A trilha do Atlas</h2>
+      <p id="intro-tese"></p>
+      <button class="btn btn-gold" id="btn-comecar">Acender a primeira estrela</button>
+    </div>
+  </div>
+
+  <div class="trilha-overlay" id="overlay-fim" hidden>
+    <div class="box">
+      <h2>✦ Guardião do Atlas</h2>
+      <p id="fim-texto"></p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a class="btn btn-gold" href="./carteiras.html">Montar minha carteira</a>
+        <button class="btn" id="btn-fechar-fim">Rever o mapa</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./assets/js/layout.js"></script>
+  <script type="module" src="./assets/js/trilha/aprenda.js"></script>
+</body>
+</html>
