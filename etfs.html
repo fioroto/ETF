@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explorador de ETFs · Atlas ETF</title>
+  <meta name="description" content="Compare os ETFs da B3: rentabilidade em vários prazos, volatilidade, drawdown máximo, taxa de administração e classe — com dados atualizados.">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main class="container">
+
+    <section class="hero" style="padding-bottom:0;">
+      <p class="section-kicker">Explorador</p>
+      <h1>Compare os ETFs <em>lado a lado</em></h1>
+      <p class="lead">
+        Retornos com dividendos reinvestidos, risco e custo de cada ETF coberto pelo portal.
+        Clique nos cabeçalhos para ordenar e no ticker para abrir a ficha completa.
+      </p>
+    </section>
+
+    <section>
+      <div class="filter-row" id="class-filters" role="group" aria-label="Filtrar por classe">
+        <button class="chip" aria-pressed="true" data-classe="">Todas as classes</button>
+        <!-- chips de classe injetados via JS -->
+        <span class="spacer"></span>
+        <input type="search" id="search-box" placeholder="Buscar ticker ou nome…" aria-label="Buscar ETF">
+      </div>
+
+      <div class="table-wrap">
+        <table class="data" id="etfs-table">
+          <thead>
+            <tr>
+              <th data-sort="ticker">ETF</th>
+              <th>Classe</th>
+              <th data-sort="m12" title="Retorno em 12 meses">12 m</th>
+              <th data-sort="ytd" title="Retorno no ano">Ano</th>
+              <th data-sort="m3" title="Retorno em 3 meses">3 m</th>
+              <th data-sort="y5a" title="Retorno anualizado em 5 anos">5 a (a.a.)</th>
+              <th data-sort="vol12m" title="Volatilidade anualizada dos últimos 12 meses">Vol 12 m</th>
+              <th data-sort="maxDrawdown" title="Maior queda do pico ao vale da história do ETF">Queda máx.</th>
+              <th data-sort="taxaAdm" title="Taxa de administração ao ano">Taxa</th>
+            </tr>
+          </thead>
+          <tbody id="etfs-tbody">
+            <tr><td colspan="9"><div class="skeleton" style="height:200px;">carregando…</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="stale-note" style="margin-top:10px;" id="table-note"></p>
+
+      <div class="callout" style="margin-top:24px;">
+        <span class="label">Como ler esta tabela</span>
+        Retorno alto no passado não prevê retorno alto no futuro — mas <strong>volatilidade</strong> e
+        <strong>queda máxima</strong> dão uma boa ideia do tranco que cada ETF pode dar no caminho, e a
+        <strong>taxa de administração</strong> é o único número aqui que é garantido todos os anos.
+        Não sabe por onde começar? <a href="./aprenda.html">Faça a trilha</a>.
+      </div>
+    </section>
+
+  </main>
+  <script type="module" src="./assets/js/layout.js"></script>
+  <script type="module" src="./assets/js/etfs-table.js"></script>
+</body>
+</html>

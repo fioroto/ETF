@@ -1,0 +1,62 @@
+{
+  "updatedAt": "2026-08-05",
+  "nota": "Metadados curados manualmente e verificados em fontes públicas (gestoras, B3, agregadores) em ago/2026. Taxas em % a.a.",
+  "classes": {
+    "renda-variavel-br": {
+      "nome": "Renda variável Brasil",
+      "cor": "#3987e5",
+      "resumo": "O motor doméstico: cestas amplas de ações brasileiras, do Ibovespa às small caps. Sobem com lucros e juros em queda; sofrem quando a Selic aperta."
+    },
+    "setoriais": {
+      "nome": "Setoriais & temáticos",
+      "cor": "#d95926",
+      "resumo": "Fatias deliberadas do mercado — bancos, materiais, governança, sustentabilidade. Concentram a aposta e, com ela, o risco."
+    },
+    "renda-fixa": {
+      "nome": "Renda fixa",
+      "cor": "#199e70",
+      "resumo": "Cestas de títulos públicos e privados: pós-fixado (Selic), inflação (IMA-B) e prefixados. A parte da carteira que amortece — mas os títulos longos também oscilam."
+    },
+    "commodities": {
+      "nome": "Commodities",
+      "cor": "#c98500",
+      "resumo": "Ouro e afins: ativos reais que não dependem de lucro nem de cupom. Historicamente brilham exatamente quando o resto apanha."
+    },
+    "cripto": {
+      "nome": "Cripto",
+      "cor": "#d55181",
+      "resumo": "Bitcoin e cestas de criptoativos com a conveniência do home broker. A classe de maior volatilidade da B3 — retornos e quedas em outra escala."
+    },
+    "internacional": {
+      "nome": "Internacional",
+      "cor": "#008300",
+      "resumo": "S&P 500, mundo e regiões — em reais, sem abrir conta fora. Dois motores em um: o índice lá fora e o dólar aqui dentro."
+    }
+  },
+  "etfs": [
+    { "ticker": "BOVA11", "nome": "iShares Ibovespa", "classe": "renda-variavel-br", "indice": "Ibovespa B3", "gestora": "BlackRock", "taxaAdm": 0.10, "inicio": "2008-11-28", "descricao": "O ETF mais negociado da B3: replica o Ibovespa, a cesta das ações mais representativas da bolsa brasileira, em um único ticker." },
+    { "ticker": "BOVV11", "nome": "It Now Ibovespa", "classe": "renda-variavel-br", "indice": "Ibovespa B3", "gestora": "Itaú Asset", "taxaAdm": 0.10, "inicio": "2016-07-29", "descricao": "A versão do Itaú para o Ibovespa — mesmo índice do BOVA11, útil para comparar aderência e custos entre gestoras." },
+    { "ticker": "PIBB11", "nome": "It Now PIBB IBrX-50", "classe": "renda-variavel-br", "indice": "IBrX-50 B3", "gestora": "Itaú Asset", "taxaAdm": 0.059, "inicio": "2004-07-15", "descricao": "O ETF mais antigo do Brasil (2004) e um dos mais baratos: as 50 ações mais líquidas da B3 por menos de 0,06% ao ano." },
+    { "ticker": "SMAL11", "nome": "iShares Small Cap", "classe": "renda-variavel-br", "indice": "Índice Small Cap B3 (SMLL)", "gestora": "BlackRock", "taxaAdm": 0.50, "inicio": "2008-11-19", "descricao": "Empresas menores da bolsa: mais espaço para crescer, mais sensíveis a juros e crises — o beta alto da renda variável brasileira." },
+    { "ticker": "DIVO11", "nome": "It Now IDIV", "classe": "renda-variavel-br", "indice": "IDIV B3 (Índice Dividendos)", "gestora": "Itaú Asset", "taxaAdm": 0.50, "inicio": "2012-01-31", "descricao": "As pagadoras de dividendos da B3. Atenção à pegadinha: o ETF recebe os dividendos e reinveste — você não recebe pingado na conta." },
+    { "ticker": "FIND11", "nome": "It Now IFNC", "classe": "setoriais", "indice": "IFNC B3 (Índice Financeiro)", "gestora": "Itaú Asset", "taxaAdm": 0.60, "inicio": "2011-04-01", "descricao": "O setor financeiro brasileiro — bancos, seguradoras e a própria B3 — concentrado em um ticker." },
+    { "ticker": "MATB11", "nome": "It Now IMAT", "classe": "setoriais", "indice": "IMAT B3 (Materiais Básicos)", "gestora": "Itaú Asset", "taxaAdm": 0.50, "inicio": "2012-01-31", "descricao": "Mineração, siderurgia, papel e celulose: o pedaço exportador da bolsa, que dança conforme commodities e câmbio." },
+    { "ticker": "GOVE11", "nome": "It Now IGCT", "classe": "setoriais", "indice": "IGC-T B3 (Governança Corporativa)", "gestora": "Itaú Asset", "taxaAdm": 0.50, "inicio": "2011-10", "descricao": "Um filtro de fator: só empresas com práticas diferenciadas de governança corporativa entram na cesta." },
+    { "ticker": "ISUS11", "nome": "It Now ISE", "classe": "setoriais", "indice": "ISE B3 (Sustentabilidade Empresarial)", "gestora": "Itaú Asset", "taxaAdm": 0.40, "inicio": "2011-10-31", "descricao": "A cesta ESG da B3: empresas selecionadas pelo Índice de Sustentabilidade Empresarial." },
+    { "ticker": "IVVB11", "nome": "iShares S&P 500", "classe": "internacional", "indice": "S&P 500", "gestora": "BlackRock", "taxaAdm": 0.23, "inicio": "2014-04-28", "descricao": "As 500 maiores empresas dos EUA, em reais: o jeito mais simples de dolarizar a carteira sem sair da B3." },
+    { "ticker": "WRLD11", "nome": "Investo FTSE Global All Cap", "classe": "internacional", "indice": "FTSE Global All Cap", "gestora": "Investo (VanEck)", "taxaAdm": 0.30, "inicio": "2021-10-20", "descricao": "O mundo inteiro em um ticker: milhares de ações de dezenas de países, desenvolvidos e emergentes, ponderadas por tamanho." },
+    { "ticker": "NASD11", "nome": "Trend ETF Nasdaq 100", "classe": "internacional", "indice": "Nasdaq-100", "gestora": "XP Asset", "taxaAdm": 0.30, "inicio": "2021-05-24", "descricao": "As 100 maiores da Nasdaq — o índice da tecnologia americana, com concentração (e volatilidade) à altura." },
+    { "ticker": "XINA11", "nome": "Trend ETF China", "classe": "internacional", "indice": "Bloomberg China Large & Mid Cap", "gestora": "XP Asset", "taxaAdm": 0.30, "inicio": "2020-12-18", "descricao": "As grandes empresas chinesas em reais — exposição ao segundo maior mercado do mundo, com o risco regulatório que vem junto." },
+    { "ticker": "IMAB11", "nome": "It Now IMA-B", "classe": "renda-fixa", "indice": "IMA-B (Anbima)", "gestora": "Itaú Asset", "taxaAdm": 0.25, "inicio": "2019-05-20", "descricao": "A cesta dos títulos públicos atrelados ao IPCA (Tesouro IPCA+). Rende juro real — e oscila com a marcação a mercado dos prazos longos." },
+    { "ticker": "B5P211", "nome": "It Now IMA-B5 P2", "classe": "renda-fixa", "indice": "IMA-B 5 P2 (Anbima)", "gestora": "Itaú Asset", "taxaAdm": 0.20, "inicio": "2020-11-16", "descricao": "Tesouro IPCA+ de prazo curto (até 5 anos): proteção contra inflação com bem menos solavanco de marcação a mercado." },
+    { "ticker": "IB5M11", "nome": "It Now IMA-B5+", "classe": "renda-fixa", "indice": "IMA-B 5+ (Anbima)", "gestora": "Itaú Asset", "taxaAdm": 0.25, "inicio": "2019-09", "descricao": "Tesouro IPCA+ de prazo longo (acima de 5 anos): o juro real mais alto da família, com a maior sensibilidade a juros também." },
+    { "ticker": "IRFM11", "nome": "It Now IRF-M P2", "classe": "renda-fixa", "indice": "IRF-M P2 (Anbima)", "gestora": "Itaú Asset", "taxaAdm": 0.20, "inicio": "2019-09-23", "descricao": "Títulos públicos prefixados de até 2 anos: aposta na queda dos juros com prazo (e risco) controlados." },
+    { "ticker": "LFTS11", "nome": "Investo Teva Tesouro Selic", "classe": "renda-fixa", "indice": "Teva Tesouro Selic", "gestora": "Investo (VanEck)", "taxaAdm": 0.19, "inicio": "2022-11-08", "descricao": "O caixa da carteira: Tesouro Selic em formato ETF, rendendo perto do CDI. Atenção: pela carteira de prazo curto, o IR sobre o ganho é de 25%." },
+    { "ticker": "LFTB11", "nome": "Investo Tesouro Selic Longo", "classe": "renda-fixa", "indice": "Teva Tesouro Selic (títulos longos)", "gestora": "Investo (VanEck)", "taxaAdm": 0.19, "descricao": "O irmão do LFTS11 com carteira de prazo médio maior, estruturada para cair na alíquota de 15% de IR — mesma proposta de caixa, imposto menor." },
+    { "ticker": "DEBB11", "nome": "BTG Teva Debêntures DI", "classe": "renda-fixa", "indice": "Teva Debêntures DI", "gestora": "BTG Pactual", "taxaAdm": 0.60, "inicio": "2022-06-28", "descricao": "O primeiro ETF de crédito privado do Brasil: uma cesta de debêntures pós-fixadas, com prêmio sobre o CDI e risco de crédito diversificado." },
+    { "ticker": "HASH11", "nome": "Hashdex Nasdaq Crypto Index", "classe": "cripto", "indice": "Nasdaq Crypto Index (NCI)", "gestora": "Hashdex", "taxaAdm": 1.30, "inicio": "2021-04-26", "descricao": "Uma cesta diversificada de criptoativos (Bitcoin, Ethereum e outros) via home broker — sem carteira digital, sem chave privada." },
+    { "ticker": "QBTC11", "nome": "QR Bitcoin", "classe": "cripto", "indice": "CME CF Bitcoin Reference Rate", "gestora": "QR Asset", "taxaAdm": 0.75, "inicio": "2021-06-23", "descricao": "O primeiro ETF 100% Bitcoin da América Latina: exposição pura à maior criptomoeda, sem diversificação." },
+    { "ticker": "BITH11", "nome": "Hashdex Bitcoin", "classe": "cripto", "indice": "Nasdaq Bitcoin Reference Price", "gestora": "Hashdex", "taxaAdm": 0.70, "inicio": "2021-08-05", "descricao": "Bitcoin puro na versão Hashdex — concorrente direto do QBTC11, útil para comparar custo e aderência." },
+    { "ticker": "GOLD11", "nome": "Trend ETF LBMA Ouro", "classe": "commodities", "indice": "LBMA Gold Price", "gestora": "XP Asset", "taxaAdm": 0.30, "inicio": "2020-12-11", "descricao": "Ouro em reais, via bolsa: o seguro clássico contra crises e inflação, que soma a variação do metal com a do dólar." }
+  ]
+}

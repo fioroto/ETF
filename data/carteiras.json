@@ -1,0 +1,65 @@
+{
+  "descricao": "Carteiras modelo educativas — ilustram princípios de alocação com ETFs listados na B3. Não são recomendação de investimento.",
+  "carteiras": [
+    {
+      "id": "conservadora",
+      "nome": "Âncora",
+      "perfil": "Conservadora",
+      "resumo": "Prioriza estabilidade: o grosso em pós-fixado (Selic), uma parcela em juro real de prazo curto e uma pitada de bolsa para não ficar refém do CDI.",
+      "alocacao": [
+        { "ticker": "LFTS11", "peso": 45 },
+        { "ticker": "B5P211", "peso": 25 },
+        { "ticker": "IMAB11", "peso": 10 },
+        { "ticker": "BOVA11", "peso": 10 },
+        { "ticker": "IVVB11", "peso": 10 }
+      ],
+      "racional": "O pós-fixado (LFTS11) é o amortecedor: rende perto do CDI e quase não oscila. O IMA-B5 (B5P211) adiciona juro real com prazo curto — protege da inflação sem grande marcação a mercado. Os 20% em bolsa (metade Brasil, metade mundo) existem para capturar crescimento de longo prazo sem comprometer o sono."
+    },
+    {
+      "id": "moderada",
+      "nome": "Travessia",
+      "perfil": "Moderada",
+      "resumo": "Equilíbrio clássico: metade em renda fixa (pós-fixado + juro real), metade em ações diversificadas entre Brasil e exterior, com um toque de ouro.",
+      "alocacao": [
+        { "ticker": "LFTS11", "peso": 20 },
+        { "ticker": "IMAB11", "peso": 25 },
+        { "ticker": "BOVA11", "peso": 25 },
+        { "ticker": "IVVB11", "peso": 20 },
+        { "ticker": "SMAL11", "peso": 5 },
+        { "ticker": "GOLD11", "peso": 5 }
+      ],
+      "racional": "A dupla renda fixa (Selic + IMA-B) combina amortecimento e proteção contra inflação. A parcela de ações se divide entre o motor doméstico (Ibovespa + small caps) e o motor global (S&P 500 em reais, que também carrega o dólar como proteção). O ouro entra pequeno, como seguro para crises."
+    },
+    {
+      "id": "arrojada",
+      "nome": "Mar Aberto",
+      "perfil": "Arrojada",
+      "resumo": "Foco em crescimento de longo prazo: 80% em ações e ativos de risco, aceitando quedas fortes no caminho em troca de maior retorno esperado.",
+      "alocacao": [
+        { "ticker": "BOVA11", "peso": 30 },
+        { "ticker": "SMAL11", "peso": 10 },
+        { "ticker": "IVVB11", "peso": 30 },
+        { "ticker": "NASD11", "peso": 10 },
+        { "ticker": "IMAB11", "peso": 10 },
+        { "ticker": "HASH11", "peso": 5 },
+        { "ticker": "GOLD11", "peso": 5 }
+      ],
+      "racional": "Quem tem prazo longo pode deixar a volatilidade trabalhar a favor. Brasil (amplo + small caps) e exterior (S&P 500 + Nasdaq) dividem o risco entre economias que raramente sobem e caem juntas. Os 10% de IMA-B são munição para rebalancear nas quedas; cripto e ouro ficam pequenos — apimentam sem dominar."
+    },
+    {
+      "id": "global",
+      "nome": "Volta ao Mundo",
+      "perfil": "Global",
+      "resumo": "Carteira majoritariamente dolarizada: o patrimônio acompanha o mercado acionário mundial, e o real vira apenas a moeda de medição.",
+      "alocacao": [
+        { "ticker": "IVVB11", "peso": 40 },
+        { "ticker": "WRLD11", "peso": 30 },
+        { "ticker": "NASD11", "peso": 10 },
+        { "ticker": "XINA11", "peso": 5 },
+        { "ticker": "LFTS11", "peso": 10 },
+        { "ticker": "GOLD11", "peso": 5 }
+      ],
+      "racional": "Para quem quer se expor ao mundo sem sair da B3: S&P 500 como núcleo, índice mundial e regiões (China, Europa) como satélites. A dupla caixa em reais (Selic) + ouro amortece o dia em que bolsa global e dólar caírem juntos. Atenção: o câmbio amplifica tanto ganhos quanto perdas no curto prazo."
+    }
+  ]
+}

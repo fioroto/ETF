@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas ETF · ETFs no Brasil — aprenda, compare e monte carteiras</title>
+  <meta name="description" content="Portal educativo e informativo sobre ETFs listados na B3: rentabilidade atualizada, indicadores, classes, carteiras modelo e uma trilha de aprendizado interativa.">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main class="container">
+
+    <section class="hero">
+      <p class="section-kicker">ETFs no Brasil</p>
+      <h1>Um mapa para investir <em>no mercado inteiro</em> de uma vez</h1>
+      <p class="lead">
+        ETFs são fundos negociados em bolsa que replicam índices — do Ibovespa ao S&amp;P 500,
+        do Tesouro Selic ao Bitcoin. O Atlas ETF reúne o que você precisa para entendê-los e
+        compará-los: uma trilha de aprendizado do zero, dados de rentabilidade atualizados
+        automaticamente, carteiras modelo e a história de como cada classe atravessa as crises.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="./aprenda.html">✦ Começar a trilha</a>
+        <a class="btn" href="./etfs.html">Explorar os ETFs</a>
+      </div>
+    </section>
+
+    <section aria-label="Resumo do mercado">
+      <div class="grid grid-4" id="home-stats">
+        <div class="stat"><span class="label">ETFs no portal</span><span class="value skeleton">—</span><span class="sub skeleton">…</span></div>
+        <div class="stat"><span class="label">Maior alta 12 meses</span><span class="value skeleton">—</span><span class="sub skeleton">…</span></div>
+        <div class="stat"><span class="label">Maior queda 12 meses</span><span class="value skeleton">—</span><span class="sub skeleton">…</span></div>
+        <div class="stat"><span class="label">Ibovespa (BOVA11) 12m</span><span class="value skeleton">—</span><span class="sub skeleton">…</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <p class="section-kicker">Rentabilidade agora</p>
+        <h2>Destaques de 12 meses</h2>
+        <p>Os cinco ETFs de melhor e de pior desempenho nos últimos 12 meses, entre os cobertos pelo portal. Retorno com dividendos reinvestidos.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="chart-card">
+          <div class="chart-head"><h3>Maiores altas</h3><span class="stale-note num" id="updated-note"></span></div>
+          <div class="chart-box short"><canvas id="chart-top" role="img" aria-label="Maiores altas em 12 meses"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-head"><h3>Maiores quedas</h3></div>
+          <div class="chart-box short"><canvas id="chart-bottom" role="img" aria-label="Maiores quedas em 12 meses"></canvas></div>
+        </div>
+      </div>
+      <p class="stale-note" style="margin-top:10px;">Fonte: Yahoo Finance (preços ajustados) · atualizado em dias úteis. <a href="./etfs.html">Ver a tabela completa →</a></p>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <p class="section-kicker">O céu por regiões</p>
+        <h2>As classes de ETF</h2>
+        <p>Cada classe é um motor diferente — responde a juros, câmbio, lucros e ciclos de formas distintas. Média simples dos retornos de 12 meses dos ETFs de cada classe.</p>
+      </div>
+      <div class="grid grid-3" id="class-cards"></div>
+    </section>
+
+    <section>
+      <div class="grid grid-3">
+        <a class="card" href="./aprenda.html">
+          <h3>✦ A trilha</h3>
+          <p>Do problema de "escolher a ação certa" até montar carteira: 24 conceitos que se
+          desbloqueiam em um mapa estelar. Cada estrela acende quando você prova que entendeu.</p>
+        </a>
+        <a class="card" href="./carteiras.html">
+          <h3>◆ Carteiras modelo</h3>
+          <p>Quatro carteiras educativas — da conservadora à global — com backtest real usando
+          os dados históricos do portal e o CDI como régua.</p>
+        </a>
+        <a class="card" href="./ciclos.html">
+          <h3>☄ Ciclos de mercado</h3>
+          <p>Como cada classe se comportou na recessão de 2015–16, no crash da COVID e no
+          ciclo de alta da Selic — com os números de verdade.</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script type="module" src="./assets/js/layout.js"></script>
+  <script type="module" src="./assets/js/home.js"></script>
+</body>
+</html>

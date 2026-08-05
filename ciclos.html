@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciclos de mercado · Atlas ETF</title>
+  <meta name="description" content="Como cada classe de ETF se comportou nos grandes ciclos do mercado brasileiro: recessão de 2015-16, crash da COVID, ciclo de alta da Selic e o período recente.">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main class="container">
+
+    <section class="hero" style="padding-bottom:0;">
+      <p class="section-kicker">Ciclos de mercado</p>
+      <h1>Os juros são a <em>gravidade</em> dos preços</h1>
+      <p class="lead">
+        Quando a Selic sobe, o dinheiro tem um lugar seguro para render — e cobra mais caro para
+        assumir risco: bolsa e títulos longos caem. Quando a Selic cede, a gravidade diminui e os
+        ativos de risco flutuam. Cada classe de ETF sente essa força de um jeito. Abaixo, os
+        grandes ciclos recentes do mercado brasileiro, contados com os números de verdade.
+      </p>
+    </section>
+
+    <section class="prose">
+      <h2>O mecanismo, em um parágrafo</h2>
+      <p>
+        Todo preço de ativo é uma aposta sobre fluxos futuros de dinheiro, descontados pela taxa
+        que se ganha sem risco. Juro alto encolhe o valor presente desses fluxos (bolsa e títulos
+        prefixados longos sofrem) e engorda o rendimento do pós-fixado. Juro em queda faz o
+        contrário. O câmbio adiciona uma segunda força: crises brasileiras costumam desvalorizar
+        o real, o que <strong>amortece</strong> as quedas para quem tem ETFs internacionais — eles carregam
+        dólar por dentro. É por isso que uma carteira diversificada entre classes atravessa os
+        ciclos com menos tranco do que qualquer classe sozinha.
+      </p>
+      <div class="callout">
+        <span class="label">Como ler os gráficos</span>
+        Cada gráfico parte de 100 no início do ciclo. Linha acima de 100 = ganho acumulado no
+        período; abaixo = perda. ETFs que ainda não existiam no ciclo ficam de fora — nos ciclos
+        mais antigos, o Ibovespa e o CDI contam a história.
+      </div>
+    </section>
+
+    <section id="ciclos-list">
+      <div class="skeleton" style="height:320px;"></div>
+    </section>
+
+    <section class="prose">
+      <h2>O que fica dos ciclos</h2>
+      <p>
+        Três lições se repetem em todos eles. Primeiro: <strong>ninguém toca o sino</strong> no fundo — quem
+        saiu da bolsa em março de 2020 travou a perda e perdeu a recuperação, que veio em meses.
+        Segundo: <strong>o pós-fixado nunca brilha, mas nunca falha</strong> — é ele que financia as compras
+        de oportunidade no meio da crise. Terceiro: <strong>as classes se revezam no pódio</strong> — a
+        campeã de um ciclo raramente repete no seguinte, e é exatamente por isso que o
+        rebalanceamento funciona. <a href="./carteiras.html">Veja como isso vira uma carteira →</a>
+      </p>
+    </section>
+
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script type="module" src="./assets/js/layout.js"></script>
+  <script type="module" src="./assets/js/ciclos.js"></script>
+</body>
+</html>

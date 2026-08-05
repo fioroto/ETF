@@ -43,6 +43,7 @@ export const signClass = (v) => (v == null ? '' : v >= 0 ? 'pos' : 'neg');
 /** "2026-08-04" ou ISO → "04/08/2026". */
 export function fmtDate(iso) {
   if (!iso) return '—';
+  if (iso.length === 7) return fmtMonth(iso); // "2011-10" → "out/2011"
   const d = new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
   return d.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
 }

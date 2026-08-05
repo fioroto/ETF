@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha do ETF · Atlas ETF</title>
+  <meta name="description" content="Ficha completa do ETF: características, rentabilidade histórica comparada ao Ibovespa e ao CDI, volatilidade e drawdown.">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main class="container" id="etf-main">
+
+    <section class="hero" style="padding-bottom:0;">
+      <p class="section-kicker" id="etf-classe-kicker">ETF</p>
+      <h1 id="etf-title"><span class="skeleton">CARREGANDO…</span></h1>
+      <p class="lead" id="etf-desc"></p>
+      <div class="filter-row" id="etf-facts" style="margin-top:18px;"></div>
+    </section>
+
+    <section aria-label="Indicadores">
+      <div class="grid grid-4" id="etf-stats"></div>
+    </section>
+
+    <section>
+      <div class="chart-card">
+        <div class="chart-head">
+          <h3>Crescimento de R$ 100 <span class="muted" id="growth-since"></span></h3>
+        </div>
+        <div class="chart-box"><canvas id="chart-growth" role="img" aria-label="Evolução comparada do ETF, Ibovespa e CDI"></canvas></div>
+        <div class="legend-row" id="growth-legend"></div>
+      </div>
+    </section>
+
+    <section class="grid grid-2">
+      <div class="chart-card">
+        <div class="chart-head"><h3>Distância do topo histórico</h3></div>
+        <div class="chart-box short"><canvas id="chart-dd" role="img" aria-label="Drawdown histórico do ETF"></canvas></div>
+        <p class="stale-note" style="margin-top:8px;">Quanto o ETF esteve abaixo do maior valor já atingido — o “tranco” que o investidor sentiu no caminho.</p>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head"><h3>Retornos por período</h3></div>
+        <div class="chart-box short"><canvas id="chart-returns" role="img" aria-label="Retornos do ETF por período"></canvas></div>
+        <p class="stale-note" style="margin-top:8px;">Períodos acima de 12 meses são anualizados. Retorno com proventos reinvestidos.</p>
+      </div>
+    </section>
+
+    <section id="etf-tabela-mensal">
+      <details class="deeper">
+        <summary>Ver tabela de dados (acessível)</summary>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="data" id="monthly-table">
+            <thead><tr><th>Mês</th><th>Cota (ajustada)</th><th>Retorno no mês</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script type="module" src="./assets/js/layout.js"></script>
+  <script type="module" src="./assets/js/etf-detail.js"></script>
+</body>
+</html>

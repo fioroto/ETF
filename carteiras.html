@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carteiras com ETFs · Atlas ETF</title>
+  <meta name="description" content="Como montar uma carteira de ETFs: alocação, correlação e rebalanceamento — e quatro carteiras modelo com backtest usando dados reais da B3.">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main class="container">
+
+    <section class="hero" style="padding-bottom:0;">
+      <p class="section-kicker">Carteiras</p>
+      <h1>Montar carteira é decidir <em>quanto</em>, não <em>qual</em></h1>
+      <p class="lead">
+        A escolha que mais define o resultado de longo prazo não é qual ETF comprar — é quanto
+        colocar em cada classe. Esta página mostra o raciocínio em três passos e coloca quatro
+        carteiras modelo à prova contra os dados históricos reais do portal.
+      </p>
+    </section>
+
+    <section class="prose">
+      <h2>O raciocínio em três passos</h2>
+
+      <h3>1 · Alocação: o esqueleto</h3>
+      <p>
+        Estudos clássicos de finanças mostram que a divisão entre classes (quanto em bolsa,
+        quanto em renda fixa, quanto no exterior) explica a maior parte da variação do retorno
+        de uma carteira — muito mais do que a escolha dos ativos individuais. Com ETFs, cada
+        “fatia” do esqueleto vira uma única compra: o mercado inteiro daquela classe em um ticker.
+      </p>
+
+      <h3>2 · Correlação: fatias que não caem juntas</h3>
+      <p>
+        Diversificar não é ter muitos ativos — é ter ativos que <strong>reagem diferente ao mesmo
+        evento</strong>. Quando a Selic sobe, a bolsa brasileira costuma sofrer e o pós-fixado agradece.
+        Quando o Brasil entra em crise, o dólar sobe e os ETFs internacionais amortecem a queda.
+        Fatias descorrelacionadas não aumentam o retorno médio: elas reduzem o tamanho dos trancos.
+      </p>
+
+      <h3>3 · Rebalanceamento: a manutenção fria</h3>
+      <p>
+        Com o tempo, o que subiu passa a pesar mais do que o planejado. Rebalancear é devolver a
+        carteira aos pesos originais — o que força, mecanicamente, a vender um pouco do que subiu e
+        comprar o que caiu. É a única estratégia que transforma volatilidade em disciplina, sem
+        exigir previsão nenhuma.
+      </p>
+
+      <div class="callout">
+        <span class="label">Regra de bolso</span>
+        Defina os pesos antes de olhar rentabilidade. Rebalanceie por calendário (a cada 6 ou 12 meses)
+        ou por banda (quando uma classe desvia mais de 5 p.p. do alvo) — e ignore o resto do barulho.
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <p class="section-kicker">Na prática</p>
+        <h2>Quatro carteiras modelo, testadas contra a história</h2>
+        <p>
+          Backtest com rebalanceamento mensal usando as séries históricas do portal (proventos
+          reinvestidos), comparado ao CDI. A janela de cada teste começa quando o ETF mais novo da
+          carteira passou a existir — carteiras com ETFs recentes têm histórico curto.
+          <strong>São exemplos educativos, não recomendações.</strong>
+        </p>
+      </div>
+      <div id="carteiras-list" class="grid" style="gap:24px;">
+        <div class="skeleton" style="height:280px;"></div>
+        <div class="skeleton" style="height:280px;"></div>
+      </div>
+    </section>
+
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script type="module" src="./assets/js/layout.js"></script>
+  <script type="module" src="./assets/js/carteiras.js"></script>
+</body>
+</html>
